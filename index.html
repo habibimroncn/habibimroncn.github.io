@@ -1,1267 +1,421 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habib Nugroho — Web Developer & Praktisi IT Indonesia</title>
-    <meta name="description" content="Praktisi IT dan Web Developer dari Indonesia. Melayani pembuatan dan perbaikan website berbasis WordPress, Shopify, Laravel, serta pengembangan web app dengan bantuan AI (Claude, ChatGPT, Gemini).">
-    <meta name="keywords" content="Habib Nugroho, Web Developer Indonesia, Jasa WordPress, Jasa Shopify, Jasa Laravel, Perbaikan Website, Praktisi IT Malang">
-    <meta name="author" content="Habib Nugroho">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://hndev.id/">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://hndev.id/">
-    <meta property="og:title" content="Habib Nugroho — Web Developer & Praktisi IT">
-    <meta property="og:description" content="Pembuatan & perbaikan website (WordPress, Shopify, Laravel) serta pengembangan web app lintas teknologi dengan bantuan AI. Solusi tepat dan harga terjangkau.">
-    <meta property="og:locale" content="id_ID">
-    <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:image" content="https://hndev.id/og-image.jpg">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Habib Nugroho — Web Developer & Praktisi IT">
-    <meta name="twitter:description" content="Pembuatan & perbaikan website (WordPress, Shopify, Laravel) serta pengembangan web app lintas teknologi.">
-
-    <!-- Structured Data (JSON-LD SEO Schema) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Habib Nugroho",
-      "jobTitle": "Web Developer & IT Practitioner",
-      "email": "habibimron1508@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Malang",
-        "addressRegion": "Jawa Timur",
-        "addressCountry": "ID"
-      },
-      "knowsAbout": ["WordPress", "Shopify", "Laravel", "Web Development", "Claude AI", "ChatGPT", "Google Gemini", "IT Troubleshooting"],
-      "url": "https://habibimroncn.github.io/",
-      "sameAs": [
-        "https://github.com/habibimroncn",
-        "https://www.linkedin.com/in/habib-nugroho/?locale=en"
-      ]
-    }
-    </script>
-
-    <!-- Google Fonts: Inter & Newsreader -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Newsreader', 'Georgia', 'serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#fefce8',
-                            100: '#fef9c3',
-                            200: '#fef08a',
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#eab308',
-                            600: '#ca8a04',
-                            700: '#a16207',
-                            800: '#854d0e',
-                            900: '#713f12',
-                            950: '#422006',
-                        },
-                        surface: {
-                            light: '#FAF9F6',
-                            dark: '#10100F',
-                        }
-                    },
-                    animation: {
-                        'float-slow': 'floatSlow 7s ease-in-out infinite',
-                        'float-medium': 'floatMedium 5s ease-in-out infinite',
-                        'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
-                        'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'slide-down': 'slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'fade-in': 'fadeIn 0.6s ease-out forwards',
-                        'scale-in': 'scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'rotate-in': 'rotateIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'shimmer': 'shimmer 2s ease-in-out infinite',
-                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
-                        'blob': 'blob 8s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        floatSlow: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-12px) rotate(1deg)' },
-                        },
-                        floatMedium: {
-                            '0%, 100%': { transform: 'translate(0, 0)' },
-                            '25%': { transform: 'translate(8px, -8px)' },
-                            '50%': { transform: 'translate(0, -12px)' },
-                            '75%': { transform: 'translate(-8px, -4px)' },
-                        },
-                        pulseSubtle: {
-                            '0%, 100%': { opacity: '1' },
-                            '50%': { opacity: '0.5' },
-                        },
-                        slideUp: {
-                            'from': { opacity: '0', transform: 'translateY(30px)' },
-                            'to': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        slideDown: {
-                            'from': { opacity: '0', transform: 'translateY(-20px)' },
-                            'to': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        fadeIn: {
-                            'from': { opacity: '0' },
-                            'to': { opacity: '1' },
-                        },
-                        scaleIn: {
-                            'from': { opacity: '0', transform: 'scale(0.9)' },
-                            'to': { opacity: '1', transform: 'scale(1)' },
-                        },
-                        rotateIn: {
-                            'from': { opacity: '0', transform: 'rotate(-6deg) scale(0.95)' },
-                            'to': { opacity: '1', transform: 'rotate(0) scale(1)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
-                        },
-                        glowPulse: {
-                            '0%, 100%': { opacity: '0.15', transform: 'scale(1)' },
-                            '50%': { opacity: '0.3', transform: 'scale(1.1)' },
-                        },
-                        blob: {
-                            '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%', transform: 'translate(0, 0) scale(1)' },
-                            '25%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%', transform: 'translate(20px, -20px) scale(1.05)' },
-                            '50%': { borderRadius: '50% 60% 30% 60% / 30% 50% 60% 40%', transform: 'translate(-10px, 10px) scale(0.95)' },
-                            '75%': { borderRadius: '60% 40% 60% 40% / 60% 40% 50% 50%', transform: 'translate(-10px, -10px) scale(1.02)' },
-                        },
-                    },
-                    transitionTimingFunction: {
-                        'spring': 'cubic-bezier(0.16, 1, 0.3, 1)',
-                        'bounce-subtle': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-                    },
-                    boxShadow: {
-                        'glow': '0 0 40px -10px rgba(161, 98, 7, 0.3)',
-                        'glow-lg': '0 0 60px -15px rgba(161, 98, 7, 0.4)',
-                    },
-                }
-            }
-        }
-    </script>
-    <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-            touch-action: manipulation;
-        }
-        body {
-            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Reduced Motion Support */
-        /* Reduced Motion — keep gentle feedback, drop decorative excess */
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-            /* Reveal instantly without slide-up */
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-            /* Keep subtle hover color feedback, but drop lift/translate */
-            .card-hover:hover,
-            .card-link:hover,
-            .touch-active:active {
-                transform: none !important;
-            }
-            /* Keep scroll progress but instant */
-            #scroll-progress {
-                transition: none !important;
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #a16207, #854d0e); border-radius: 4px; border: 2px solid transparent; background-clip: content-box; }
-        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ca8a04, #a16207); }
-        .dark ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #facc15, #eab308); }
-
-        /* Subtle Architectural Grid Background */
-        .bg-grid-pattern {
-            background-size: 36px 36px;
-            background-image:
-                linear-gradient(to right, rgba(120, 113, 108, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(120, 113, 108, 0.06) 1px, transparent 1px);
-        }
-        .dark .bg-grid-pattern {
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        }
-
-        /* Mesh Gradient Orbs */
-        .mesh-orb {
-            filter: blur(80px);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal.stagger-1 { transition-delay: 60ms; }
-        .reveal.stagger-2 { transition-delay: 120ms; }
-        .reveal.stagger-3 { transition-delay: 180ms; }
-        .reveal.stagger-4 { transition-delay: 240ms; }
-        .reveal.stagger-5 { transition-delay: 300ms; }
-
-        /* Staggered children animation */
-        .stagger-children > * {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
-        .stagger-children > *:nth-child(2) { animation-delay: 80ms; }
-        .stagger-children > *:nth-child(3) { animation-delay: 160ms; }
-        .stagger-children > *:nth-child(4) { animation-delay: 240ms; }
-        .stagger-children > *:nth-child(5) { animation-delay: 320ms; }
-        .stagger-children > *:nth-child(6) { animation-delay: 400ms; }
-
-        /* Smooth language fade */
-        .lang-fade {
-            transition: opacity 0.18s ease;
-        }
-        .lang-fade.switching {
-            opacity: 0.35;
-        }
-
-        /* Focus visible styles */
-        :focus-visible {
-            outline: 2px solid #ca8a04;
-            outline-offset: 3px;
-        }
-        .dark :focus-visible {
-            outline-color: #facc15;
-        }
-
-        /* Selection styles */
-        ::selection {
-            background: #a16207;
-            color: white;
-        }
-        .dark ::selection {
-            background: #facc15;
-            color: #10100F;
-        }
-
-        /* Text gradient utility */
-        .text-gradient {
-            background: linear-gradient(135deg, #a16207 0%, #eab308 50%, #facc15 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .dark .text-gradient {
-            background: linear-gradient(135deg, #facc15 0%, #fde047 50%, #fef08a 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Card hover lift */
-        .card-hover {
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.1);
-        }
-        .dark .card-hover:hover {
-            box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.4);
-        }
-
-        /* Nav link underline animation */
-        .nav-link {
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #a16207, #eab308);
-            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        /* Gradient border */
-        .gradient-border {
-            position: relative;
-        }
-        .gradient-border::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            background: linear-gradient(135deg, #a16207, #eab308, #facc15);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: -1;
-        }
-        .gradient-border:hover::before {
-            opacity: 1;
-        }
-
-        /* Floating shapes for hero */
-        .floating-shape {
-            animation: floatMedium 6s ease-in-out infinite;
-        }
-        .floating-shape:nth-child(2) { animation-delay: -2s; animation-duration: 7s; }
-        .floating-shape:nth-child(3) { animation-delay: -4s; animation-duration: 8s; }
-        .floating-shape:nth-child(4) { animation-delay: -6s; animation-duration: 9s; }
-
-        /* Blob animation */
-        .hero-blob {
-            animation: blob 12s ease-in-out infinite;
-        }
-
-        /* Parallax layer */
-        .parallax-layer {
-            will-change: transform;
-        }
-
-        /* Theme transition */
-        * {
-            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .theme-switching * {
-            transition: none !important;
-        }
-
-        /* Mobile-specific tweaks */
-        @media (max-width: 768px) {
-            .mesh-orb {
-                filter: blur(60px);
-            }
-            .floating-shape {
-                animation-duration: 8s !important;
-            }
-            .hero-blob {
-                animation-duration: 14s !important;
-            }
-            /* Prevent horizontal scroll on mobile */
-            html, body {
-                overflow-x: hidden;
-            }
-        }
-
-        /* Touch-friendly active states */
-        .touch-active:active {
-            transform: scale(0.98);
-        }
-
-        /* Skip to content for accessibility */
-        .skip-link {
-            position: absolute;
-            top: -100%;
-            left: 0;
-            background: #a16207;
-            color: white;
-            padding: 8px 16px;
-            z-index: 10000;
-            transition: top 0.3s ease;
-        }
-        .skip-link:focus {
-            top: 0;
-        }
-        .dark .skip-link {
-            background: #facc15;
-            color: #10100F;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habib Nugroho — Web Developer & Praktisi IT Indonesia</title>
+<meta name="description" content="Praktisi IT dan Web Developer dari Indonesia. Pembuatan dan perbaikan website WordPress, Shopify, Laravel, serta web app dengan bantuan AI (Claude, ChatGPT, Gemini).">
+<meta name="author" content="Habib Nugroho">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://habibimroncn.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://habibimroncn.github.io/">
+<meta property="og:title" content="Habib Nugroho — Web Developer & Praktisi IT">
+<meta property="og:description" content="Pembuatan & perbaikan website (WordPress, Shopify, Laravel) serta web app lintas teknologi. Solusi tepat, harga terjangkau.">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://habibimroncn.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Habib Nugroho","jobTitle":"Web Developer & IT Practitioner","email":"habibimron1508@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Malang","addressRegion":"Jawa Timur","addressCountry":"ID"},"knowsAbout":["WordPress","Shopify","Laravel","Web Development","Claude AI","ChatGPT","Google Gemini","IT Troubleshooting"],"url":"https://habibimroncn.github.io/","sameAs":["https://github.com/habibimroncn","https://www.linkedin.com/in/habib-nugroho/?locale=en"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';
+document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();
+</script>
+<style>
+:root{
+  --bg:#FAF8F4;--surface:#FFFFFF;--border:#E6E1D8;--text:#1B1A17;--text-muted:#5E5A51;
+  --primary:#2F5D50;--primary-hover:#244A40;--on-primary:#FFFFFF;--accent:#C8643A;
+  --success:#2E7D4F;--error:#B3392F;
+  --shadow:0 8px 24px rgba(27,26,23,.08);
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --r-sm:6px;--r-md:12px;--r-pill:999px;
+  --font-display:"Geist",system-ui,sans-serif;--font-body:"Geist",system-ui,sans-serif;--font-mono:"Geist Mono",ui-monospace,monospace;
+  --section:var(--s8);
+}
+:root[data-theme="dark"]{
+  --bg:#14130F;--surface:#1D1B16;--border:#2E2B24;--text:#F2EFE8;--text-muted:#A7A296;
+  --primary:#7FC4AF;--primary-hover:#98D3C2;--on-primary:#14130F;--accent:#E58A5F;
+  --success:#6FCF97;--error:#F28B82;--shadow:0 8px 24px rgba(0,0,0,.4);
+}
+@media(min-width:768px){:root{--section:var(--s9)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/26px var(--font-body);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--primary);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:var(--r-sm)}
+.skip{position:absolute;left:var(--s4);top:-100px;background:var(--primary);color:var(--on-primary);padding:var(--s2) var(--s4);border-radius:var(--r-sm);z-index:100}
+.skip:focus{top:var(--s2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;margin:0;color:var(--text)}
+h1{font-size:38px;line-height:42px}
+h2{font-size:30px;line-height:36px}
+h3{font-size:24px;line-height:32px}
+@media(min-width:768px){h1{font-size:56px;line-height:60px}h2{font-size:40px;line-height:46px}}
+p{margin:0}
+.lead{font-size:20px;line-height:30px}
+.muted{color:var(--text-muted)}
+.small{font-size:14px;line-height:22px}
+.eyebrow{font:500 13px/16px var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--primary);margin-bottom:var(--s3)}
+.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:12px 20px;border-radius:var(--r-sm);border:1px solid transparent;font:500 16px/24px var(--font-body);cursor:pointer;text-decoration:none!important;transition:background-color .15s,border-color .15s}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--text-muted)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);height:64px}
+.logo{display:flex;align-items:center;gap:var(--s3);color:var(--text);font-weight:600}
+.logo:hover{text-decoration:none}
+.logo-mark{width:32px;height:32px;border-radius:var(--r-sm);background:var(--text);color:var(--bg);display:grid;place-items:center;font:500 13px var(--font-mono)}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s6)}
+nav a{color:var(--text-muted);font-size:14px}
+nav a:hover{color:var(--text)}
+.tools{display:flex;align-items:center;gap:var(--s2)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.seg a{padding:6px 10px;font:500 13px/20px var(--font-body);color:var(--text-muted);min-width:40px;text-align:center}
+.seg a[aria-current="true"]{background:var(--text);color:var(--bg)}
+.seg a:hover{text-decoration:none}
+.icon-btn{width:44px;height:44px;border:1px solid var(--border);background:transparent;color:var(--text-muted);border-radius:var(--r-sm);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{color:var(--text)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.menu-btn{display:grid}
+.sun{display:none}
+[data-theme="dark"] .sun{display:block}[data-theme="dark"] .moon{display:none}
+#menu{display:none;border-top:1px solid var(--border);padding:var(--s3) 0}
+#menu.open{display:block}
+#menu a{display:block;padding:var(--s3) 0;color:var(--text)}
+@media(min-width:768px){nav ul{display:flex}.menu-btn,#menu{display:none!important}}
+.hero{padding:var(--s8) 0 var(--section)}
+.hero-grid{display:grid;gap:var(--s7);align-items:start}
+@media(min-width:960px){.hero-grid{grid-template-columns:7fr 5fr;gap:var(--s8)}}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero .lead{margin-top:var(--s5);max-width:60ch}
+.hero .copy{margin-top:var(--s4);max-width:62ch}
+.hero .copy b,.hero .lead b{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.meta{margin-top:var(--s5);display:flex;align-items:center;gap:var(--s2);color:var(--text-muted);font:400 13px/20px var(--font-mono)}
+.meta .tick{color:var(--success)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow);padding:var(--s5)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--border);margin-bottom:var(--s2)}
+.row{padding:var(--s4) 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row b{display:block;font-weight:600}
+section.block{padding:var(--section) 0;border-top:1px solid var(--border)}
+.head{max-width:680px;margin-bottom:var(--s7)}
+.head p.muted{margin-top:var(--s4)}
+.svc{display:grid;gap:var(--s3) var(--s7);padding:var(--s6) 0;border-top:1px solid var(--border)}
+.svc:last-of-type{border-bottom:1px solid var(--border)}
+@media(min-width:768px){.svc{grid-template-columns:72px 1fr 2fr}}
+.svc .no{font:500 14px/32px var(--font-mono);color:var(--text-muted)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.tag{font:400 13px/20px var(--font-mono);padding:2px 10px;border:1px solid var(--border);border-radius:var(--r-pill);color:var(--text-muted)}
+.after{margin-top:var(--s7);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
+.stack{display:grid;gap:var(--s6)}
+@media(min-width:768px){.stack{grid-template-columns:1fr 1fr;gap:var(--s7)}}
+.stack h3{font-size:20px;line-height:28px;margin-bottom:var(--s2)}
+.stack dl{margin:0}
+.stack .item{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s3) 0;border-top:1px solid var(--border)}
+.stack dt{font-weight:600}
+.stack dd{margin:0;color:var(--text-muted);font-size:14px;text-align:right}
+.why{display:grid;gap:var(--s6) var(--s7)}
+@media(min-width:768px){.why{grid-template-columns:1fr 1fr}}
+.why .no{font:500 14px/20px var(--font-mono);color:var(--text-muted);display:block;margin-bottom:var(--s2)}
+.why h3{font-size:20px;line-height:28px;margin-bottom:var(--s2)}
+.steps{margin:var(--s8) 0 0;padding:0 0 0 var(--s5);list-style:none;border-left:1px solid var(--border);display:grid;gap:var(--s6)}
+.steps li{position:relative}
+.steps li::before{content:"";position:absolute;left:calc(-1 * var(--s5) - 4px);top:10px;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.steps .no{font:500 13px/20px var(--font-mono);color:var(--text-muted)}
+.steps h3{font-size:20px;line-height:28px}
+.contact{max-width:680px}
+.contact h2{margin-bottom:var(--s4)}
+.contact .btns{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.alt{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--border)}
+.alt .links{display:flex;gap:var(--s5);margin-top:var(--s2)}
+footer{border-top:1px solid var(--border);padding:var(--s6) 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3) var(--s5);font-size:14px;color:var(--text-muted)}
+.foot nav{display:flex;gap:var(--s5)}
+.foot a{color:var(--text-muted)}
+#toast{position:fixed;bottom:var(--s5);right:var(--s5);left:var(--s5);max-width:360px;margin-left:auto;background:var(--text);color:var(--bg);padding:var(--s3) var(--s4);border-radius:var(--r-sm);box-shadow:var(--shadow);font-size:14px;display:none;z-index:60}
+#toast.show{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body class="bg-surface-light text-stone-800 dark:bg-surface-dark dark:text-stone-200 transition-colors duration-300 selection:bg-brand-700 selection:text-white dark:selection:bg-brand-400 dark:selection:text-surface-dark">
+<body>
+<a class="skip" href="#main" data-i18n="skip">Langsung ke konten utama</a>
 
-    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
-
-    <!-- Top Progress Bar -->
-    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-brand-600 via-stone-800 to-brand-600 dark:from-brand-400 dark:via-stone-200 dark:to-brand-400 z-50 w-0 transition-all duration-100 scale-x-0 origin-left-right"></div>
-
-    <!-- Navigation Header -->
-    <header class="fixed top-0 left-0 right-0 w-full z-40 bg-surface-light/85 dark:bg-surface-dark/85 backdrop-blur-xl border-b border-stone-200/70 dark:border-stone-800/80 transition-colors shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 lg:h-16 flex items-center justify-between gap-3">
-            <a href="#" class="group flex items-center gap-2 font-semibold text-xs sm:text-sm tracking-tight text-stone-900 dark:text-stone-100">
-                <span class="w-7 h-7 rounded-lg bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 flex items-center justify-center text-xs font-bold transition-all duration-300 group-hover:rotate-3">
-                    HN
-                </span>
-                <span class="hidden sm:inline">Habib Nugroho</span>
-            </a>
-
-            <div class="flex items-center gap-3 sm:gap-6">
-                <nav class="hidden md:flex items-center gap-6 sm:gap-8 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
-                    <a href="#layanan" data-i18n="nav_services" class="nav-link hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Layanan</a>
-                    <a href="#keahlian" data-i18n="nav_stack" class="nav-link hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Teknologi</a>
-                    <a href="#pendekatan" data-i18n="nav_approach" class="nav-link hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Cara Kerja</a>
-                    <a href="#kontak" data-i18n="nav_contact" class="nav-link hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Kontak</a>
-                </nav>
-
-                <div class="flex items-center gap-1">
-                    <div class="inline-flex items-center text-[10px] sm:text-xs border border-stone-200 dark:border-stone-800 rounded-lg p-0.5 bg-stone-100/80 dark:bg-stone-900" role="group" aria-label="Language Switcher">
-                        <a href="?lang=id" data-lang-btn="id" class="lang-btn px-2 py-0.5 rounded-md font-medium transition-all duration-200 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 shadow-xs">ID</a>
-                        <a href="?lang=en" data-lang-btn="en" class="lang-btn px-2 py-0.5 rounded-md font-medium transition-all duration-200 text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100">EN</a>
-                    </div>
-
-                    <button id="theme-toggle" aria-label="Ganti Tema" class="p-2 rounded-lg border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-900 transition-all duration-200 touch-active">
-                        <svg id="theme-icon-light" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        </svg>
-                        <svg id="theme-icon-dark" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section with Mesh Gradients and Floating Elements -->
-    <section class="relative bg-grid-pattern border-b border-stone-200/80 dark:border-stone-800/80 overflow-hidden pt-14 sm:pt-20 pb-16 sm:pb-24 lg:pt-28 lg:pb-32">
-        <!-- Mesh Gradient Background Orbs -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="mesh-orb w-[480px] h-[480px] bg-brand-200/20 dark:bg-brand-900/15 top-1/4 left-1/4 animate-blob"></div>
-            <div class="mesh-orb w-[380px] h-[380px] bg-amber-200/15 dark:bg-amber-900/10 bottom-1/4 right-1/4 animate-blob" style="animation-delay: -4s;"></div>
-            <div class="mesh-orb w-[280px] h-[280px] bg-yellow-200/10 dark:bg-yellow-900/5 top-1/3 left-1/3 animate-blob" style="animation-delay: -8s;"></div>
-        </div>
-
-        <!-- Floating geometric shapes -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="floating-shape absolute top-20 left-4 sm:left-6 w-3 h-3 rounded bg-brand-400/30 dark:bg-brand-500/20"></div>
-            <div class="floating-shape absolute top-40 right-4 sm:right-6 w-2 h-2 rounded-full bg-amber-400/30 dark:bg-amber-500/20"></div>
-            <div class="floating-shape absolute bottom-40 left-4 sm:left-6 w-1.5 h-1.5 rounded bg-yellow-400/30 dark:bg-yellow-500/20"></div>
-            <div class="floating-shape absolute bottom-20 right-4 sm:right-6 w-4 h-4 border border-brand-400/30 dark:border-brand-500/20 rounded-lg"></div>
-            <div class="floating-shape absolute top-1/3 left-1/3 sm:left-2 sm:top-1/2 w-0.5 h-0.5 rounded-full bg-brand-500/40 dark:bg-brand-400/30"></div>
-            <div class="floating-shape absolute top-1/4 right-1/4 sm:right-2 sm:top-1/3 w-1 h-1 rounded-full bg-amber-500/40 dark:bg-amber-400/30"></div>
-        </div>
-
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-24 lg:pb-36 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-                <!-- Left Column: Intro & Copy -->
-                <div class="lg:col-span-7 lang-fade reveal hero-section stagger-1">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-stone-900/90 border border-stone-200/90 dark:border-stone-800 text-xs font-medium text-stone-600 dark:text-stone-300 mb-6 shadow-sm backdrop-blur-sm">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-subtle"></span>
-                        <span data-i18n="hero_badge">Praktisi IT & Web Developer — Indonesia</span>
-                    </div>
-
-                    <h1 data-i18n-html="hero_title" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-stone-900 dark:text-stone-100 leading-[1.1] mb-6 stagger-children">
-                        Membangun dan memperbaiki situs web yang andal, <span class="italic text-gradient">efisien, dan tepat sasaran.</span>
-                    </h1>
-
-                    <div class="space-y-5 text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed mb-8 stagger-children">
-                        <p data-i18n-html="hero_p1">
-                            Halo, saya <strong class="font-semibold text-stone-900 dark:text-stone-100">Habib Nugroho</strong>, seorang programmer dan praktisi IT dari Indonesia. Keahlian utama saya berfokus pada pembuatan dan pengelolaan situs berbasis <strong class="font-semibold text-stone-900 dark:text-stone-100">WordPress, Shopify, dan Laravel</strong>.
-                        </p>
-                        <p data-i18n-html="hero_p2">
-                            Dengan memanfaatkan AI seperti <strong class="font-medium text-stone-900 dark:text-stone-100">Claude, ChatGPT, dan Gemini</strong> secara terarah, kini saya juga dapat membangun website maupun web app dengan berbagai bahasa atau stack teknologi sesuai keinginan Anda.
-                        </p>
-                    </div>
-
-                    <!-- Trust indicators -->
-                    <div class="flex flex-wrap items-center gap-5 mb-8 stagger-children" style="opacity: 0; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;">
-                        <div class="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
-                            <svg class="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span data-i18n="trust_response">Respons < 24 Jam</span>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-3 stagger-children" style="opacity: 0; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;">
-                        <a id="hero-email-btn" href="mailto:habibimron1508@gmail.com?subject=Konsultasi%20Website%20%2F%20IT" class="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-stone-50 dark:text-stone-900 text-sm font-medium shadow-sm hover:shadow-lg hover:shadow-brand-600/20 dark:hover:shadow-brand-400/20 transition-all duration-300 hover:-translate-y-1 gradient-border touch-active">
-                            <span data-i18n="hero_cta_email">Diskusi via Email</span>
-                            <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                            </svg>
-                        </a>
-                        <a href="#layanan" data-i18n="hero_cta_services" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 text-stone-700 dark:text-stone-300 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:bg-white dark:hover:bg-stone-900 touch-active">
-                            Lihat Layanan
-                            <svg class="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Column: Interactive Capability Overview Card -->
-                <div class="lg:col-span-5 reveal stagger-4">
-                    <div class="relative animate-float-slow rounded-3xl bg-white/95 dark:bg-stone-900/95 border border-stone-200/90 dark:border-stone-800 p-6 sm:p-8 shadow-xl shadow-stone-900/5 dark:shadow-black/30 backdrop-blur-xl lang-fade">
-                        <!-- Glow accent -->
-                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-brand-500/20 dark:bg-brand-500/10 rounded-full blur-2xl animate-glow-pulse"></div>
-
-                        <div class="flex items-center justify-between pb-5 mb-5 border-b border-stone-100 dark:border-stone-800">
-                            <span data-i18n="card_header" class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500">Ringkasan Keahlian</span>
-                            <span class="text-xs font-medium text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/50 px-3 py-1 rounded-full border border-brand-200/60 dark:border-brand-800/50 animate-pulse-subtle" data-i18n="card_badge">Siap Membantu</span>
-                        </div>
-
-                        <div class="space-y-5">
-                            <div class="flex items-start gap-4 group card-hover rounded-xl p-3 transition-all duration-300 touch-active">
-                                <div class="w-10 h-10 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300 shrink-0 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 group-hover:text-brand-800 dark:group-hover:text-brand-300 transition-all duration-300">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                                </div>
-                                <div class="pt-1">
-                                    <h2 data-i18n="card_item1_title" class="text-base font-semibold text-stone-900 dark:text-stone-100">WordPress, Shopify & Laravel</h2>
-                                    <p data-i18n="card_item1_desc" class="text-sm text-stone-500 dark:text-stone-400 mt-1 leading-relaxed">Pembuatan website bisnis, toko online, hingga sistem web kustom.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-4 group card-hover rounded-xl p-3 transition-all duration-300 touch-active">
-                                <div class="w-10 h-10 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300 shrink-0 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 group-hover:text-brand-800 dark:group-hover:text-brand-300 transition-all duration-300">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                                </div>
-                                <div class="pt-1">
-                                    <h2 data-i18n="card_item2_title" class="text-base font-semibold text-stone-900 dark:text-stone-100">Web & App Fleksibel</h2>
-                                    <p data-i18n="card_item2_desc" class="text-sm text-stone-500 dark:text-stone-400 mt-1 leading-relaxed">Stack teknologi yang sesuai kebutuhan proyek Anda.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-4 group card-hover rounded-xl p-3 transition-all duration-300 touch-active">
-                                <div class="w-10 h-10 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300 shrink-0 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 group-hover:text-brand-800 dark:group-hover:text-brand-300 transition-all duration-300">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                                </div>
-                                <div class="pt-1">
-                                    <h2 data-i18n="card_item3_title" class="text-base font-semibold text-stone-900 dark:text-stone-100">Perbaikan & Solusi IT</h2>
-                                    <p data-i18n="card_item3_desc" class="text-sm text-stone-500 dark:text-stone-400 mt-1 leading-relaxed">Troubleshooting, optimasi kecepatan, dan dukungan IT.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce lang-fade reveal" style="transition-delay: 600ms;">
-            <a href="#layanan" class="flex flex-col items-center gap-2 text-stone-400 dark:text-stone-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-                <span class="text-[10px] uppercase tracking-widest font-medium" data-i18n="scroll_down">Scroll</span>
-            </a>
-        </div>
-    </section>
-
-    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Layanan Section -->
-        <section id="layanan" class="py-16 sm:py-20 lg:py-28 border-b border-stone-200/80 dark:border-stone-800/80 lang-fade">
-            <div class="reveal max-w-2xl mb-14 lg:mb-20 stagger-1">
-                <p data-i18n="srv_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-400 mb-3">
-                    Layanan Utama
-                </p>
-                <h2 data-i18n="srv_heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-900 dark:text-stone-100 mb-4 leading-tight">
-                    Solusi pembuatan dan perbaikan situs untuk berbagai kebutuhan
-                </h2>
-                <p data-i18n="srv_sub" class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
-                    Baik memulai dari nol maupun merapikan sistem yang sudah berjalan, setiap pekerjaan difokuskan pada hasil yang stabil dan mudah digunakan.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Card 1 -->
-                <article class="reveal card-link rounded-3xl p-7 sm:p-8 bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-brand-600/50 dark:hover:border-brand-400/40 transition-all duration-500 hover:shadow-xl hover:shadow-brand-600/10 dark:hover:shadow-brand-400/10 stagger-1 touch-active">
-                    <div class="w-12 h-12 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-stone-900 group-hover:text-white dark:group-hover:bg-stone-100 dark:group-hover:text-stone-900 transition-all duration-500">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    </div>
-                    <h3 data-i18n="srv1_title" class="text-xl font-semibold text-stone-900 dark:text-stone-100 mb-3">
-                        WordPress, Shopify & Laravel
-                    </h3>
-                    <p data-i18n="srv1_desc" class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
-                        Pembuatan website profil usaha, toko online siap jualan, hingga aplikasi web kustom berbasis Laravel dengan struktur rapi dan panel admin yang mudah Anda kelola.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 border-t border-stone-100 dark:border-stone-800 pt-4">
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">WP</span>
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Shopify</span>
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Laravel</span>
-                    </div>
-                </article>
-
-                <!-- Card 2 -->
-                <article class="reveal card-link rounded-3xl p-7 sm:p-8 bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-brand-600/50 dark:hover:border-brand-400/40 transition-all duration-500 hover:shadow-xl hover:shadow-brand-600/10 dark:hover:shadow-brand-400/10 stagger-2 touch-active">
-                    <div class="w-12 h-12 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-stone-900 group-hover:text-white dark:group-hover:bg-stone-100 dark:group-hover:text-stone-900 transition-all duration-500">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <h3 data-i18n="srv2_title" class="text-xl font-semibold text-stone-900 dark:text-stone-100 mb-3">
-                        Website & Web App Fleksibel
-                    </h3>
-                    <p data-i18n="srv2_desc" class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
-                        Mengombinasikan keahlian coding dengan Claude, ChatGPT, dan Gemini, saya dapat mengembangkan situs atau web app menggunakan stack apa pun sesuai spesifikasi yang Anda minta.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 border-t border-stone-100 dark:border-stone-800 pt-4">
-                        <span class="px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800">AI</span>
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Multi-Stack</span>
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Custom</span>
-                    </div>
-                </article>
-
-                <!-- Card 3 -->
-                <article class="reveal card-link rounded-3xl p-7 sm:p-8 bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-brand-600/50 dark:hover:border-brand-400/40 transition-all duration-500 hover:shadow-xl hover:shadow-brand-600/10 dark:hover:shadow-brand-400/10 stagger-3 touch-active">
-                    <div class="w-12 h-12 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-stone-900 group-hover:text-white dark:group-hover:bg-stone-100 dark:group-hover:text-stone-900 transition-all duration-500">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path></svg>
-                    </div>
-                    <h3 data-i18n="srv3_title" class="text-xl font-semibold text-stone-900 dark:text-stone-100 mb-3">
-                        Perbaikan Situs & Bantuan IT
-                    </h3>
-                    <p data-i18n="srv3_desc" class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
-                        Mengatasi website error, bug tampilan, loading lambat, pemindahan hosting/domain, serta berbagai kendala teknis IT harian dengan solusi cepat dan biaya terjangkau.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 border-t border-stone-100 dark:border-stone-800 pt-4">
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Fix Bug</span>
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Optimasi</span>
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800">Migrasi</span>
-                    </div>
-                </article>
-            </div>
-
-            <!-- CTA Strip -->
-            <div class="reveal stagger-5 mt-14 text-center" style="opacity: 0; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;">
-                <p class="text-stone-500 dark:text-stone-400 mb-4" data-i18n="srv_cta_text">Butuh solusi yang tidak tercantum di atas?</p>
-                <a href="#kontak" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400 text-white font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-600/30 touch-active">
-                    <span data-i18n="srv_cta_btn">Diskusikan Kebutuhan Anda</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                </a>
-            </div>
-        </section>
-
-        <!-- Teknologi Section -->
-        <section id="keahlian" class="py-16 sm:py-20 lg:py-28 border-b border-stone-200/80 dark:border-stone-800/80 lang-fade">
-            <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 lg:mb-16 stagger-1">
-                <div>
-                    <p data-i18n="tech_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-400 mb-3">
-                        Platform & Ekosistem AI
-                    </p>
-                    <h2 data-i18n="tech_heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-900 dark:text-stone-100 leading-tight">
-                        Perangkat yang saya gunakan setiap hari
-                    </h2>
-                </div>
-                <p data-i18n="tech_note" class="text-sm sm:text-base text-stone-500 dark:text-stone-400 max-w-xs leading-relaxed">
-                    Memadukan fondasi pemrograman yang kuat dengan asistensi AI modern.
-                </p>
-            </div>
-
-            <div class="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-5 stagger-2">
-                <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-brand-600/10 dark:hover:shadow-brand-400/10 text-center card-hover touch-active">
-                    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 group-hover:text-brand-800 dark:group-hover:text-brand-300 transition-all duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    </div>
-                    <div class="text-sm font-semibold text-stone-900 dark:text-stone-100">WordPress</div>
-                    <div data-i18n="tag_cms" class="text-xs text-stone-500 dark:text-stone-400 mt-1">CMS & Tema Kustom</div>
-                </div>
-                <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-brand-600/10 dark:hover:shadow-brand-400/10 text-center card-hover touch-active">
-                    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 group-hover:text-brand-800 dark:group-hover:text-brand-300 transition-all duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 11V7a2 2 0 00-2-2H6a2 2 0 00-2 2v18a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
-                    </div>
-                    <div class="text-sm font-semibold text-stone-900 dark:text-stone-100">Shopify</div>
-                    <div data-i18n="tag_ecom" class="text-xs text-stone-500 dark:text-stone-400 mt-1">E-Commerce & Liquid</div>
-                </div>
-                <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-brand-600/10 dark:hover:shadow-brand-400/10 text-center card-hover touch-active">
-                    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 group-hover:text-brand-800 dark:group-hover:text-brand-300 transition-all duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    </div>
-                    <div class="text-sm font-semibold text-stone-900 dark:text-stone-100">Laravel</div>
-                    <div data-i18n="tag_php" class="text-xs text-stone-500 dark:text-stone-400 mt-1">Aplikasi Web PHP</div>
-                </div>
-                <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-brand-500/60 dark:hover:border-brand-400/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-brand-600/20 dark:hover:shadow-brand-400/20 text-center card-hover relative overflow-hidden touch-active">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-brand-50 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400 group-hover:scale-110 transition-transform duration-300 relative z-10">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0114 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                    </div>
-                    <div class="text-sm font-semibold text-stone-900 dark:text-stone-100 relative z-10">Claude</div>
-                    <div data-i18n="tag_ai_arch" class="text-xs text-brand-700 dark:text-brand-400 mt-1 font-medium relative z-10">AI Kode & Arsitektur</div>
-                </div>
-                <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-brand-500/60 dark:hover:border-brand-400/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-brand-600/20 dark:hover:shadow-brand-400/20 text-center card-hover relative overflow-hidden touch-active">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-brand-50 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400 group-hover:scale-110 transition-transform duration-300 relative z-10">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                    </div>
-                    <div class="text-sm font-semibold text-stone-900 dark:text-stone-100 relative z-10">ChatGPT</div>
-                    <div data-i18n="tag_ai_logic" class="text-xs text-brand-700 dark:text-brand-400 mt-1 font-medium relative z-10">AI Logika & Debugging</div>
-                </div>
-                <div class="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 hover:border-brand-500/60 dark:hover:border-brand-400/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-brand-600/20 dark:hover:shadow-brand-400/20 text-center card-hover relative overflow-hidden touch-active">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-brand-50 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400 group-hover:scale-110 transition-transform duration-300 relative z-10">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    </div>
-                    <div class="text-sm font-semibold text-stone-900 dark:text-stone-100 relative z-10">Gemini</div>
-                    <div data-i18n="tag_ai_multi" class="text-xs text-brand-700 dark:text-brand-400 mt-1 font-medium relative z-10">AI Riset & Lintas Stack</div>
-                </div>
-            </div>
-
-            <!-- Tech stack chips -->
-            <div class="reveal stagger-3 mt-14" style="opacity: 0; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;">
-                <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra1">HTML/CSS</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra2">JavaScript</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra3">TypeScript</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra4">Tailwind</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra5">Git</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra6">Docker</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra7">REST API</span>
-                    <span class="px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700" data-i18n="tag_extra8">MySQL</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Cara Kerja Section -->
-        <section id="pendekatan" class="py-16 sm:py-20 lg:py-28 border-b border-stone-200/80 dark:border-stone-800/80 lang-fade">
-            <div class="reveal max-w-2xl mb-12 lg:mb-16 stagger-1">
-                <p data-i18n="app_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-400 mb-3">
-                    Cara Kerja
-                </p>
-                <h2 data-i18n="app_heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-900 dark:text-stone-100 leading-tight">
-                    Mengapa bekerja sama dengan saya?
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 stagger-2">
-                <article class="reveal flex gap-5 p-6 rounded-3xl bg-stone-100/70 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/70 hover:border-brand-300/50 dark:hover:border-brand-700/50 transition-all duration-500 card-hover group touch-active">
-                    <span class="font-serif italic text-3xl text-brand-700 dark:text-brand-400 shrink-0 group-hover:scale-110 transition-transform duration-300">01</span>
-                    <div>
-                        <h3 data-i18n="app1_title" class="font-semibold text-stone-900 dark:text-stone-100 text-base mb-2">
-                            Solusi yang tepat guna
-                        </h3>
-                        <p data-i18n="app1_desc" class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                            Saya menganalisis kebutuhan Anda terlebih dahulu dan merekomendasikan teknologi yang paling sesuai—tidak berlebihan dan tepat sasaran.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="reveal flex gap-5 p-6 rounded-3xl bg-stone-100/70 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/70 hover:border-brand-300/50 dark:hover:border-brand-700/50 transition-all duration-500 card-hover group stagger-3 touch-active">
-                    <span class="font-serif italic text-3xl text-brand-700 dark:text-brand-400 shrink-0 group-hover:scale-110 transition-transform duration-300">02</span>
-                    <div>
-                        <h3 data-i18n="app2_title" class="font-semibold text-stone-900 dark:text-stone-100 text-base mb-2">
-                            Fleksibel dengan bantuan AI
-                        </h3>
-                        <p data-i18n="app2_desc" class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                            Dengan Claude, ChatGPT, dan Gemini, pengerjaan kode menjadi lebih cepat dan saya siap menyesuaikan AI maupun stack sesuai preferensi Anda.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="reveal flex gap-5 p-6 rounded-3xl bg-stone-100/70 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/70 hover:border-brand-300/50 dark:hover:border-brand-700/50 transition-all duration-500 card-hover group stagger-4 touch-active">
-                    <span class="font-serif italic text-3xl text-brand-700 dark:text-brand-400 shrink-0 group-hover:scale-110 transition-transform duration-300">03</span>
-                    <div>
-                        <h3 data-i18n="app3_title" class="font-semibold text-stone-900 dark:text-stone-100 text-base mb-2">
-                            Harga yang terjangkau
-                        </h3>
-                        <p data-i18n="app3_desc" class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                            Alur kerja yang efisien memungkinkan biaya pembuatan maupun perbaikan situs tetap ramah di kantong bagi personal maupun UMKM.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="reveal flex gap-5 p-6 rounded-3xl bg-stone-100/70 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/70 hover:border-brand-300/50 dark:hover:border-brand-700/50 transition-all duration-500 card-hover group stagger-5 touch-active">
-                    <span class="font-serif italic text-3xl text-brand-700 dark:text-brand-400 shrink-0 group-hover:scale-110 transition-transform duration-300">04</span>
-                    <div>
-                        <h3 data-i18n="app4_title" class="font-semibold text-stone-900 dark:text-stone-100 text-base mb-2">
-                            Komunikasi mudah dipahami
-                        </h3>
-                        <p data-i18n="app4_desc" class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                            Penjelasan progres disampaikan secara jelas tanpa istilah teknis yang membingungkan, dari tahap awal hingga website siap online.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Process timeline -->
-            <div class="reveal stagger-6 mt-14 relative" style="opacity: 0; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;">
-                <div class="hidden md:block absolute left-6 top-0 bottom-0 w-[1px] bg-gradient-to-b from-brand-300 via-brand-500 to-brand-300 dark:from-brand-600 dark:via-brand-500 dark:to-brand-600"></div>
-                <div class="pl-8 sm:pl-16 space-y-10">
-                    <div class="relative flex items-start gap-4 group">
-                        <div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-brand-500 border-4 border-surface-light dark:border-surface-dark z-10 group-hover:scale-120 transition-transform duration-300"></div>
-                        <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-stone-900 dark:text-stone-100 mb-1" data-i18n="process1_title">Konsultasi & Analisis</h4>
-                            <p class="text-sm text-stone-600 dark:text-stone-400" data-i18n="process1_desc">Memahami kebutuhan, mengevaluasi situs existing, dan merencanakan arsitektur solusi.</p>
-                        </div>
-                    </div>
-                    <div class="relative flex items-start gap-4 group">
-                        <div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-brand-500 border-4 border-surface-light dark:border-surface-dark z-10 group-hover:scale-120 transition-transform duration-300"></div>
-                        <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-stone-900 dark:text-stone-100 mb-1" data-i18n="process2_title">Pengembangan Cepat</h4>
-                            <p class="text-sm text-stone-600 dark:text-stone-400" data-i18n="process2_desc">Membangun dengan AI-assisted coding, code review otomatis, dan best practices modern.</p>
-                        </div>
-                    </div>
-                    <div class="relative flex items-start gap-4 group">
-                        <div class="absolute left-0 top-1 w-3 h-3 rounded-full bg-brand-500 border-4 border-surface-light dark:border-surface-dark z-10 group-hover:scale-120 transition-transform duration-300"></div>
-                        <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-stone-900 dark:text-stone-100 mb-1" data-i18n="process3_title">Testing & Launch</h4>
-                            <p class="text-sm text-stone-600 dark:text-stone-400" data-i18n="process3_desc">QA menyeluruh, optimasi performa, dan deploy dengan dukungan pasca-launch.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Kontak Section -->
-        <section id="kontak" class="py-16 sm:py-20 lg:py-28 lang-fade">
-            <div class="reveal relative overflow-hidden p-8 sm:p-12 lg:p-16 rounded-4xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/70 shadow-sm stagger-1">
-                <!-- Background mesh -->
-                <div class="pointer-events-none absolute inset-0">
-                    <div class="mesh-orb w-[360px] h-[360px] bg-brand-200/25 dark:bg-brand-900/15 -bottom-32 -right-32 animate-blob"></div>
-                    <div class="mesh-orb w-[280px] h-[280px] bg-amber-200/15 dark:bg-amber-900/10 -top-16 -left-16 animate-blob" style="animation-delay: -6s;"></div>
-                </div>
-
-                <div class="relative z-10 max-w-2xl">
-                    <p data-i18n="cnt_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-400 mb-4">
-                        Mulai Konsultasi
-                    </p>
-                    <h2 data-i18n="cnt_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-900 dark:text-stone-100 mb-5 leading-tight">
-                        Punya rencana membuat situs atau kendala IT?
-                    </h2>
-                    <p data-i18n-html="cnt_desc" class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed mb-10">
-                        Jika Anda ingin membuat situs baru, memperbaiki situs yang bermasalah, atau membutuhkan solusi apa pun yang berhubungan dengan IT, silakan hubungi saya di <strong class="font-semibold text-stone-900 dark:text-stone-100">habibimron1508@gmail.com</strong>. Saya akan membantu memberikan solusi yang tepat dengan harga terjangkau.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                        <a id="direct-email-btn" href="mailto:habibimron1508@gmail.com?subject=Konsultasi%20Website%20%2F%20IT" class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-stone-50 dark:text-stone-900 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-600/20 dark:hover:shadow-brand-400/20 gradient-border touch-active">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                            <span data-i18n="cnt_btn_email">Hubungi via Email</span>
-                        </a>
-
-                        <button type="button" id="copy-email-btn" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg touch-active">
-                            <svg class="w-5 h-5 text-stone-400 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                            </svg>
-                            <span data-i18n="cnt_btn_copy">Salin Alamat Email</span>
-                        </button>
-                    </div>
-
-                    <!-- Alternative contact methods -->
-                    <div class="mt-10 pt-8 border-t border-stone-200/60 dark:border-stone-800/60">
-                        <p class="text-xs text-stone-500 dark:text-stone-400 mb-4" data-i18n="cnt_alt">Atau hubungi melalui:</p>
-                        <div class="flex flex-wrap gap-3 justify-center sm:justify-start">
-                            <a href="https://github.com/habibimroncn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-sm hover:bg-stone-200 dark:hover:bg-stone-700 transition-all hover:-translate-y-0.5 touch-active">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/habib-nugroho/?locale=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-sm hover:bg-stone-200 dark:hover:bg-stone-700 transition-all hover:-translate-y-0.5 touch-active">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                                <span>LinkedIn</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-8 border-t border-stone-200/70 dark:border-stone-800/70 lang-fade">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500 dark:text-stone-400">
-            <span data-i18n="footer_left">Habib Nugroho — Web Developer & Praktisi IT Indonesia</span>
-            <span>© <span id="year">2026</span> Habib Nugroho.</span>
-            <div class="flex items-center gap-4">
-                <a href="#layanan" class="hover:text-stone-700 dark:hover:text-stone-200 transition-colors" data-i18n="footer_services">Layanan</a>
-                <a href="#keahlian" class="hover:text-stone-700 dark:hover:text-stone-200 transition-colors" data-i18n="footer_tech">Teknologi</a>
-                <a href="#kontak" class="hover:text-stone-700 dark:hover:text-stone-200 transition-colors" data-i18n="footer_contact">Kontak</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium shadow-xl shadow-brand-600/20 dark:shadow-brand-400/20 animate-slide-up touch-active">
-        <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-        </svg>
-        <span data-i18n="toast_copied">Alamat email berhasil disalin.</span>
+<header>
+ <div class="wrap">
+  <div class="bar">
+   <a class="logo" href="#top" aria-label="Habib Nugroho"><span class="logo-mark">HN</span><span>Habib Nugroho</span></a>
+   <nav aria-label="Utama"><ul>
+    <li><a href="#layanan" data-i18n="nav_services">Layanan</a></li>
+    <li><a href="#keahlian" data-i18n="nav_stack">Teknologi</a></li>
+    <li><a href="#pendekatan" data-i18n="nav_approach">Cara Kerja</a></li>
+    <li><a href="#kontak" data-i18n="nav_contact">Kontak</a></li>
+   </ul></nav>
+   <div class="tools">
+    <div class="seg" role="group" aria-label="Bahasa / Language">
+     <a href="?lang=id" data-lang-btn="id" aria-current="true">ID</a>
+     <a href="?lang=en" data-lang-btn="en">EN</a>
     </div>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti tema">
+     <svg class="moon" viewBox="0 0 24 24"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg>
+     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+   </div>
+  </div>
+  <div id="menu">
+   <a href="#layanan" data-i18n="nav_services">Layanan</a>
+   <a href="#keahlian" data-i18n="nav_stack">Teknologi</a>
+   <a href="#pendekatan" data-i18n="nav_approach">Cara Kerja</a>
+   <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+  </div>
+ </div>
+</header>
 
-    <script>
-        (function () {
-            const yearEl = document.getElementById('year');
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
+<main id="main">
+<section class="hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <h1 data-i18n-html="hero_title">Membangun dan memperbaiki situs web yang andal, <em>efisien, dan tepat sasaran.</em></h1>
+   <p class="lead" data-i18n-html="hero_p1">Halo, saya <b>Habib Nugroho</b>, programmer dan praktisi IT dari Indonesia. Saya membuat dan mengelola situs berbasis <b>WordPress, Shopify, dan Laravel</b>.</p>
+   <p class="copy muted" data-i18n-html="hero_p2">Dengan <b>Claude, ChatGPT, dan Gemini</b> yang saya arahkan sendiri, saya juga bisa membangun website atau web app dengan bahasa dan stack lain sesuai kebutuhan Anda.</p>
+   <div class="cta">
+    <a class="btn btn-primary" id="hero-email-btn" href="mailto:habibimron1508@gmail.com?subject=Konsultasi%20Website%20%2F%20IT" data-i18n="hero_cta_email">Diskusi via Email</a>
+    <a class="btn btn-secondary" href="#layanan" data-i18n="hero_cta_services">Lihat Layanan</a>
+   </div>
+   <p class="meta"><span class="tick" aria-hidden="true">✓</span><span data-i18n="trust_response">Respons < 24 jam</span></p>
+  </div>
+  <aside class="panel" aria-labelledby="panel-title">
+   <div class="panel-head">
+    <h2 id="panel-title" class="eyebrow" style="margin:0" data-i18n="card_header">Ringkasan Keahlian</h2>
+    <span class="small muted" data-i18n="card_badge">Siap membantu</span>
+   </div>
+   <div class="row"><b data-i18n="card1_t">WordPress, Shopify & Laravel</b><span class="small muted" data-i18n="card1_d">Website bisnis, toko online, hingga sistem web kustom.</span></div>
+   <div class="row"><b data-i18n="card2_t">Web & app fleksibel</b><span class="small muted" data-i18n="card2_d">Stack teknologi menyesuaikan kebutuhan proyek Anda.</span></div>
+   <div class="row"><b data-i18n="card3_t">Perbaikan & solusi IT</b><span class="small muted" data-i18n="card3_d">Troubleshooting, optimasi kecepatan, dan dukungan IT.</span></div>
+  </aside>
+ </div>
+</section>
 
-            const i18n = {
-                id: {
-                    page_title: 'Habib Nugroho — Web Developer & Praktisi IT Indonesia',
-                    nav_services: 'Layanan',
-                    nav_stack: 'Teknologi',
-                    nav_approach: 'Cara Kerja',
-                    nav_contact: 'Kontak',
-                    hero_badge: 'Praktisi IT & Web Developer — Indonesia',
-                    hero_title: 'Membangun dan memperbaiki situs web yang andal, <span class="italic text-gradient">efisien, dan tepat sasaran.</span>',
-                    hero_p1: 'Halo, saya <strong class="font-semibold text-stone-900 dark:text-stone-100">Habib Nugroho</strong>, seorang programmer dan praktisi IT dari Indonesia. Keahlian utama saya berfokus pada pembuatan dan pengelolaan situs berbasis <strong class="font-semibold text-stone-900 dark:text-stone-100">WordPress, Shopify, dan Laravel</strong>.',
-                    hero_p2: 'Dengan memanfaatkan AI seperti <strong class="font-medium text-stone-900 dark:text-stone-100">Claude, ChatGPT, dan Gemini</strong> secara terarah, kini saya juga dapat membangun website maupun web app dengan berbagai bahasa atau stack teknologi sesuai keinginan Anda.',
-                    hero_cta_email: 'Diskusi via Email',
-                    hero_cta_services: 'Lihat Layanan',
-                    card_header: 'Ringkasan Keahlian',
-                    card_badge: 'Siap Membantu',
-                    card_item1_title: 'WordPress, Shopify & Laravel',
-                    card_item1_desc: 'Pembuatan website bisnis, toko online, hingga sistem web kustom.',
-                    card_item2_title: 'Web & App Fleksibel',
-                    card_item2_desc: 'Stack teknologi yang sesuai kebutuhan proyek Anda.',
-                    card_item3_title: 'Perbaikan & Solusi IT',
-                    card_item3_desc: 'Troubleshooting, optimasi kecepatan, dan dukungan IT.',
-                    card_footer: 'Dibangun dengan ketelitian & AI modern',
-                    srv_eyebrow: 'Layanan Utama',
-                    srv_heading: 'Solusi pembuatan dan perbaikan situs untuk berbagai kebutuhan',
-                    srv_sub: 'Baik memulai dari nol maupun merapikan sistem yang sudah berjalan, setiap pekerjaan difokuskan pada hasil yang stabil dan mudah digunakan.',
-                    srv1_title: 'WordPress, Shopify & Laravel',
-                    srv1_desc: 'Pembuatan website profil usaha, toko online siap jualan, hingga aplikasi web kustom berbasis Laravel dengan struktur rapi dan panel admin yang mudah Anda kelola.',
-                    srv2_title: 'Website & Web App Fleksibel',
-                    srv2_desc: 'Mengombinasikan keahlian coding dengan Claude, ChatGPT, dan Gemini, saya dapat mengembangkan situs atau web app menggunakan stack apa pun sesuai spesifikasi yang Anda minta.',
-                    srv3_title: 'Perbaikan Situs & Bantuan IT',
-                    srv3_desc: 'Mengatasi website error, bug tampilan, loading lambat, pemindahan hosting/domain, serta berbagai kendala teknis IT harian dengan solusi cepat dan biaya terjangkau.',
-                    srv_cta_text: 'Butuh solusi yang tidak tercantum di atas?',
-                    srv_cta_btn: 'Diskusikan Kebutuhan Anda',
-                    tech_eyebrow: 'Platform & Ekosistem AI',
-                    tech_heading: 'Perangkat yang saya gunakan setiap hari',
-                    tech_note: 'Memadukan fondasi pemrograman yang kuat dengan asistensi AI modern.',
-                    tag_cms: 'CMS & Tema Kustom',
-                    tag_ecom: 'Toko Online & Liquid',
-                    tag_php: 'Aplikasi Web PHP',
-                    tag_ai_arch: 'AI Kode & Arsitektur',
-                    tag_ai_logic: 'AI Logika & Debugging',
-                    tag_ai_multi: 'AI Riset & Lintas Stack',
-                    tag_extra1: 'HTML/CSS',
-                    tag_extra2: 'JavaScript',
-                    tag_extra3: 'TypeScript',
-                    tag_extra4: 'Tailwind',
-                    tag_extra5: 'Git',
-                    tag_extra6: 'Docker',
-                    tag_extra7: 'REST API',
-                    tag_extra8: 'MySQL',
-                    app_eyebrow: 'Cara Kerja',
-                    app_heading: 'Mengapa bekerja sama dengan saya?',
-                    app1_title: 'Solusi yang tepat guna',
-                    app1_desc: 'Saya menganalisis kebutuhan Anda terlebih dahulu dan merekomendasikan teknologi yang paling sesuai—tidak berlebihan dan tepat sasaran.',
-                    app2_title: 'Fleksibel dengan bantuan AI',
-                    app2_desc: 'Dengan Claude, ChatGPT, dan Gemini, pengerjaan kode menjadi lebih cepat dan saya siap menyesuaikan AI maupun stack sesuai preferensi Anda.',
-                    app3_title: 'Harga yang terjangkau',
-                    app3_desc: 'Alur kerja yang efisien memungkinkan biaya pembuatan maupun perbaikan situs tetap ramah di kantong bagi personal maupun UMKM.',
-                    app4_title: 'Komunikasi mudah dipahami',
-                    app4_desc: 'Penjelasan progres disampaikan secara jelas tanpa istilah teknis yang membingungkan, dari tahap awal hingga website siap online.',
-                    process1_title: 'Konsultasi & Analisis',
-                    process1_desc: 'Memahami kebutuhan, mengevaluasi situs existing, dan merencanakan arsitektur solusi.',
-                    process2_title: 'Pengembangan Cepat',
-                    process2_desc: 'Membangun dengan AI-assisted coding, code review otomatis, dan best practices modern.',
-                    process3_title: 'Testing & Launch',
-                    process3_desc: 'QA menyeluruh, optimasi performa, dan deploy dengan dukungan pasca-launch.',
-                    cnt_eyebrow: 'Mulai Konsultasi',
-                    cnt_title: 'Punya rencana membuat situs atau kendala IT?',
-                    cnt_desc: 'Jika Anda ingin membuat situs baru, memperbaiki situs yang bermasalah, atau membutuhkan solusi apa pun yang berhubungan dengan IT, silakan hubungi saya di <strong class="font-semibold text-stone-900 dark:text-stone-100">habibimron1508@gmail.com</strong>. Saya akan membantu memberikan solusi yang tepat dengan harga terjangkau.',
-                    cnt_btn_email: 'Hubungi via Email',
-                    cnt_btn_copy: 'Salin Alamat Email',
-                    cnt_alt: 'Atau hubungi melalui:',
-                    footer_left: 'Habib Nugroho — Web Developer & Praktisi IT Indonesia',
-                    footer_services: 'Layanan',
-                    footer_tech: 'Teknologi',
-                    footer_contact: 'Kontak',
-                    toast_copied: 'Alamat email berhasil disalin.',
-                    mail_subject: 'Konsultasi Website / IT',
-                    scroll_down: 'Scroll',
-                    trust_projects: '50+ Proyek Selesai',
-                    trust_clients: 'Klien Puas',
-                    trust_response: 'Respons < 24 Jam',
-                },
-                en: {
-                    page_title: 'Habib Nugroho — Web Developer & IT Practitioner Indonesia',
-                    nav_services: 'Services',
-                    nav_stack: 'Tech Stack',
-                    nav_approach: 'Approach',
-                    nav_contact: 'Contact',
-                    hero_badge: 'IT Practitioner & Web Developer — Indonesia',
-                    hero_title: 'Building and fixing websites that are reliable, <span class="italic text-gradient">efficient, and built to purpose.</span>',
-                    hero_p1: 'Hi, I am <strong class="font-semibold text-stone-900 dark:text-stone-100">Habib Nugroho</strong>, a programmer and IT practitioner based in Indonesia. My core expertise focuses on building and managing websites powered by <strong class="font-semibold text-stone-900 dark:text-stone-100">WordPress, Shopify, and Laravel</strong>.',
-                    hero_p2: 'By leveraging AI tools like <strong class="font-medium text-stone-900 dark:text-stone-100">Claude, ChatGPT, and Gemini</strong> purposefully, I can also build websites and web applications using any programming language or tech stack tailored to your exact preferences.',
-                    hero_cta_email: 'Discuss via Email',
-                    hero_cta_services: 'Explore Services',
-                    card_header: 'Expertise Overview',
-                    card_badge: 'Available',
-                    card_item1_title: 'WordPress, Shopify & Laravel',
-                    card_item1_desc: 'Business websites, online stores, and custom web applications.',
-                    card_item2_title: 'Multi-Stack Web & App + AI',
-                    card_item2_desc: 'Flexible workflow with Claude, ChatGPT & Gemini for any project.',
-                    card_item3_title: 'Site Fixes & IT Solutions',
-                    card_item3_desc: 'Error troubleshooting, speed optimization, and affordable pricing.',
-                    card_footer: 'Built with precision & modern AI',
-                    srv_eyebrow: 'Core Services',
-                    srv_heading: 'Website development and repair solutions for every need',
-                    srv_sub: 'Whether starting from scratch or fixing an existing system, every project focuses on stability, speed, and ease of use.',
-                    srv1_title: 'WordPress, Shopify & Laravel',
-                    srv1_desc: 'Building company profile websites, ready-to-sell online stores, and custom Laravel web applications with clean structure and an easy-to-manage admin panel.',
-                    srv2_title: 'Flexible Website & Web App',
-                    srv2_desc: 'Combining hands-on coding skills with Claude, ChatGPT, and Gemini, I can develop websites or web apps on virtually any tech stack you require.',
-                    srv3_title: 'Site Repairs & IT Support',
-                    srv3_desc: 'Fixing broken websites, layout bugs, slow load speeds, hosting/domain migrations, and day-to-day technical IT issues at an affordable rate.',
-                    srv_cta_text: 'Need a solution not listed above?',
-                    srv_cta_btn: 'Discuss Your Needs',
-                    tech_eyebrow: 'Platforms & AI Ecosystem',
-                    tech_heading: 'Tools I work with every day',
-                    tech_note: 'Pairing strong programming fundamentals with modern AI assistance.',
-                    tag_cms: 'CMS & Custom Themes',
-                    tag_ecom: 'E-Commerce & Liquid',
-                    tag_php: 'PHP Web Applications',
-                    tag_ai_arch: 'AI Code & Architecture',
-                    tag_ai_logic: 'AI Logic & Debugging',
-                    tag_ai_multi: 'AI Research & Multi-Stack',
-                    tag_extra1: 'HTML/CSS',
-                    tag_extra2: 'JavaScript',
-                    tag_extra3: 'TypeScript',
-                    tag_extra4: 'Tailwind',
-                    tag_extra5: 'Git',
-                    tag_extra6: 'Docker',
-                    tag_extra7: 'REST API',
-                    tag_extra8: 'MySQL',
-                    app_eyebrow: 'How I Work',
-                    app_heading: 'Why work together with me?',
-                    app1_title: 'Practical, right-fit solutions',
-                    app1_desc: 'I analyze your requirements first and recommend the most sensible technology—no over-engineering, strictly focused on what works.',
-                    app2_title: 'Flexible with AI assistance',
-                    app2_desc: 'Using Claude, ChatGPT, and Gemini accelerates development, and I can adapt to your preferred AI tools or tech stack.',
-                    app3_title: 'Affordable pricing',
-                    app3_desc: 'An efficient workflow keeps website creation and repair costs fair and budget-friendly for individuals and growing businesses.',
-                    app4_title: 'Clear, jargon-free communication',
-                    app4_desc: 'You get straightforward progress updates in plain language from initial discussion until your site goes live.',
-                    process1_title: 'Consultation & Analysis',
-                    process1_desc: 'Understanding requirements, evaluating existing sites, and planning solution architecture.',
-                    process2_title: 'Rapid Development',
-                    process2_desc: 'Building with AI-assisted coding, automated code review, and modern best practices.',
-                    process3_title: 'Testing & Launch',
-                    process3_desc: 'Comprehensive QA, performance optimization, and deploy with post-launch support.',
-                    cnt_eyebrow: 'Start a Consultation',
-                    cnt_title: 'Planning a new website or need IT assistance?',
-                    cnt_desc: 'If you want to build a new website, fix an existing site, or need any IT-related solution, feel free to contact me at <strong class="font-semibold text-stone-900 dark:text-stone-100">habibimron1508@gmail.com</strong>. I will provide the right solution at an affordable price.',
-                    cnt_btn_email: 'Contact via Email',
-                    cnt_btn_copy: 'Copy Email Address',
-                    cnt_alt: 'Or reach out via:',
-                    footer_left: 'Habib Nugroho — Web Developer & IT Practitioner Indonesia',
-                    footer_services: 'Services',
-                    footer_tech: 'Tech Stack',
-                    footer_contact: 'Contact',
-                    toast_copied: 'Email address copied to clipboard.',
-                    mail_subject: 'Website / IT Consultation',
-                    scroll_down: 'Scroll',
-                    trust_projects: '50+ Projects Done',
-                    trust_clients: 'Happy Clients',
-                    trust_response: 'Response < 24 Hrs',
-                }
-            };
+<section class="block" id="layanan">
+ <div class="wrap">
+  <div class="head">
+   <p class="eyebrow" data-i18n="srv_eyebrow">Layanan Utama</p>
+   <h2 data-i18n="srv_heading">Pembuatan dan perbaikan situs untuk berbagai kebutuhan</h2>
+   <p class="muted" data-i18n="srv_sub">Mulai dari nol atau merapikan sistem yang sudah berjalan, hasilnya harus stabil dan mudah dipakai.</p>
+  </div>
+  <article class="svc">
+   <span class="no">01</span>
+   <h3 data-i18n="srv1_t">WordPress, Shopify & Laravel</h3>
+   <div><p class="muted" data-i18n="srv1_d">Website profil usaha, toko online siap jualan, hingga aplikasi web kustom berbasis Laravel dengan struktur rapi dan panel admin yang mudah Anda kelola.</p>
+   <div class="tags"><span class="tag">WordPress</span><span class="tag">Shopify</span><span class="tag">Laravel</span></div></div>
+  </article>
+  <article class="svc">
+   <span class="no">02</span>
+   <h3 data-i18n="srv2_t">Website & web app fleksibel</h3>
+   <div><p class="muted" data-i18n="srv2_d">Keahlian coding saya digabung dengan Claude, ChatGPT, dan Gemini untuk membangun situs atau web app dengan stack apa pun sesuai spesifikasi Anda.</p>
+   <div class="tags"><span class="tag">AI</span><span class="tag">Multi-stack</span><span class="tag">Custom</span></div></div>
+  </article>
+  <article class="svc">
+   <span class="no">03</span>
+   <h3 data-i18n="srv3_t">Perbaikan situs & bantuan IT</h3>
+   <div><p class="muted" data-i18n="srv3_d">Website error, bug tampilan, loading lambat, pindah hosting atau domain, dan kendala IT harian, dengan solusi cepat dan biaya terjangkau.</p>
+   <div class="tags"><span class="tag">Fix bug</span><span class="tag" data-i18n="tag_opt">Optimasi</span><span class="tag" data-i18n="tag_mig">Migrasi</span></div></div>
+  </article>
+  <div class="after">
+   <span class="muted" data-i18n="srv_cta_text">Butuh yang tidak tercantum di atas?</span>
+   <a class="btn btn-secondary" href="#kontak" data-i18n="srv_cta_btn">Ceritakan kebutuhan Anda</a>
+  </div>
+ </div>
+</section>
 
-            function safeGetStorage(key) {
-                try { return window.localStorage.getItem(key); } catch (e) { return null; }
-            }
-            function safeSetStorage(key, val) {
-                try { window.localStorage.setItem(key, val); } catch (e) {}
-            }
+<section class="block" id="keahlian">
+ <div class="wrap">
+  <div class="head">
+   <p class="eyebrow" data-i18n="tech_eyebrow">Platform & AI</p>
+   <h2 data-i18n="tech_heading">Perangkat yang saya pakai setiap hari</h2>
+   <p class="muted" data-i18n="tech_note">Fondasi pemrograman yang kuat, dibantu AI modern.</p>
+  </div>
+  <div class="stack">
+   <div><h3 data-i18n="grp_platform">Platform</h3><dl>
+    <div class="item"><dt>WordPress</dt><dd data-i18n="tag_cms">CMS & tema kustom</dd></div>
+    <div class="item"><dt>Shopify</dt><dd data-i18n="tag_ecom">Toko online & Liquid</dd></div>
+    <div class="item"><dt>Laravel</dt><dd data-i18n="tag_php">Aplikasi web PHP</dd></div></dl></div>
+   <div><h3 data-i18n="grp_ai">Asisten AI</h3><dl>
+    <div class="item"><dt>Claude</dt><dd data-i18n="tag_ai1">Kode & arsitektur</dd></div>
+    <div class="item"><dt>ChatGPT</dt><dd data-i18n="tag_ai2">Logika & debugging</dd></div>
+    <div class="item"><dt>Gemini</dt><dd data-i18n="tag_ai3">Riset & lintas stack</dd></div></dl></div>
+  </div>
+  <div class="tags" style="margin-top:var(--s6)">
+   <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">REST API</span><span class="tag">MySQL</span>
+  </div>
+ </div>
+</section>
 
-            function getLanguageFromUrl() {
-                try {
-                    const params = new URLSearchParams(window.location.search);
-                    const queryLang = (params.get('lang') || '').toLowerCase();
-                    if (queryLang === 'en' || queryLang === 'id') return queryLang;
-                    const hashLang = window.location.hash.replace('#', '').toLowerCase();
-                    if (hashLang === 'en' || hashLang === 'id') return hashLang;
-                } catch (e) {}
-                return null;
-            }
+<section class="block" id="pendekatan">
+ <div class="wrap">
+  <div class="head">
+   <p class="eyebrow" data-i18n="app_eyebrow">Cara Kerja</p>
+   <h2 data-i18n="app_heading">Mengapa bekerja dengan saya?</h2>
+  </div>
+  <div class="why">
+   <div><span class="no">01</span><h3 data-i18n="a1_t">Solusi yang tepat guna</h3><p class="muted" data-i18n="a1_d">Saya analisis kebutuhan Anda dulu, lalu rekomendasikan teknologi yang pas. Tidak berlebihan.</p></div>
+   <div><span class="no">02</span><h3 data-i18n="a2_t">Fleksibel dengan bantuan AI</h3><p class="muted" data-i18n="a2_d">Claude, ChatGPT, dan Gemini mempercepat pengerjaan. AI dan stack bisa disesuaikan dengan preferensi Anda.</p></div>
+   <div><span class="no">03</span><h3 data-i18n="a3_t">Harga terjangkau</h3><p class="muted" data-i18n="a3_d">Alur kerja efisien menjaga biaya pembuatan dan perbaikan situs tetap ramah untuk personal maupun UMKM.</p></div>
+   <div><span class="no">04</span><h3 data-i18n="a4_t">Komunikasi mudah dipahami</h3><p class="muted" data-i18n="a4_d">Progres dijelaskan dengan bahasa biasa, dari tahap awal sampai website online.</p></div>
+  </div>
+  <ol class="steps">
+   <li><span class="no">01</span><h3 data-i18n="p1_t">Konsultasi & analisis</h3><p class="muted" data-i18n="p1_d">Memahami kebutuhan, mengevaluasi situs yang ada, dan merencanakan solusi.</p></li>
+   <li><span class="no">02</span><h3 data-i18n="p2_t">Pengembangan cepat</h3><p class="muted" data-i18n="p2_d">Membangun dengan coding berbantuan AI, review kode, dan praktik modern.</p></li>
+   <li><span class="no">03</span><h3 data-i18n="p3_t">Testing & launch</h3><p class="muted" data-i18n="p3_d">QA menyeluruh, optimasi performa, dan deploy dengan dukungan setelah launch.</p></li>
+  </ol>
+ </div>
+</section>
 
-            let currentLang = getLanguageFromUrl() || (safeGetStorage('lang') === 'en' ? 'en' : 'id');
-            const htmlEl = document.documentElement;
-            const themeToggle = document.getElementById('theme-toggle');
-            const langBtns = document.querySelectorAll('.lang-btn');
-            const heroEmailBtn = document.getElementById('hero-email-btn');
-            const directEmailBtn = document.getElementById('direct-email-btn');
-            const copyEmailBtn = document.getElementById('copy-email-btn');
-            const toast = document.getElementById('toast');
-            const scrollProgress = document.getElementById('scroll-progress');
-            const targetEmail = 'habibimron1508@gmail.com';
+<section class="block" id="kontak">
+ <div class="wrap">
+ <div class="contact">
+  <p class="eyebrow" data-i18n="cnt_eyebrow">Mulai Konsultasi</p>
+  <h2 data-i18n="cnt_title">Punya rencana membuat situs, atau ada kendala IT?</h2>
+  <p class="lead muted" data-i18n-html="cnt_desc">Situs baru, situs bermasalah, atau kebutuhan IT lain: tulis ke <b>habibimron1508@gmail.com</b>. Saya bantu cari solusi yang tepat dengan harga terjangkau.</p>
+  <div class="btns">
+   <a class="btn btn-primary" id="direct-email-btn" href="mailto:habibimron1508@gmail.com?subject=Konsultasi%20Website%20%2F%20IT" data-i18n="cnt_btn_email">Kirim email</a>
+   <button class="btn btn-secondary" id="copy-email-btn" type="button" data-i18n="cnt_btn_copy">Salin alamat email</button>
+  </div>
+  <div class="alt">
+   <p class="small muted" data-i18n="cnt_alt">Atau lewat:</p>
+   <div class="links">
+    <a href="https://github.com/habibimroncn" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/habib-nugroho/?locale=en" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+   </div>
+  </div>
+ </div>
+ </div>
+</section>
+</main>
 
-            // Scroll progress indicator
-            window.addEventListener('scroll', () => {
-                if (!scrollProgress) return;
-                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-                scrollProgress.style.width = scrolled + '%';
-            }, { passive: true });
+<footer>
+ <div class="wrap foot">
+  <span data-i18n="footer_left">Habib Nugroho — Web Developer & Praktisi IT Indonesia</span>
+  <span>© <span id="year">2026</span> Habib Nugroho</span>
+  <nav aria-label="Footer">
+   <a href="#layanan" data-i18n="nav_services">Layanan</a>
+   <a href="#keahlian" data-i18n="nav_stack">Teknologi</a>
+   <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+  </nav>
+ </div>
+</footer>
 
-            // Scroll Reveal Observer
-            const revealEls = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                const revealObserver = new IntersectionObserver((entries, observer) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-                revealEls.forEach(el => revealObserver.observe(el));
-            } else {
-                revealEls.forEach(el => el.classList.add('is-visible'));
-            }
+<div id="toast" role="status" aria-live="polite"></div>
 
-            // Theme initialization & toggle
-            const savedTheme = safeGetStorage('theme');
-            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-                htmlEl.classList.add('dark');
-            }
-
-            if (themeToggle) {
-                themeToggle.addEventListener('click', () => {
-                    htmlEl.classList.add('theme-switching');
-                    htmlEl.classList.toggle('dark');
-                    safeSetStorage('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-                    setTimeout(() => htmlEl.classList.remove('theme-switching'), 300);
-                });
-            }
-
-            function syncLanguageUrl(lang) {
-                if (!window.history || !window.history.replaceState) return;
-                try {
-                    const url = new URL(window.location.href);
-                    url.searchParams.set('lang', lang);
-                    window.history.replaceState({ lang: lang }, '', url.toString());
-                } catch (e) {}
-            }
-
-            function applyTranslations(lang, updateUrl = false) {
-                const dict = i18n[lang];
-                if (!dict) return;
-                currentLang = lang;
-                safeSetStorage('lang', lang);
-                htmlEl.setAttribute('lang', lang);
-                document.title = dict.page_title;
-                if (updateUrl) syncLanguageUrl(lang);
-
-                langBtns.forEach(btn => {
-                    const isActive = btn.dataset.langBtn === lang;
-                    if (isActive) {
-                        btn.classList.add('bg-white', 'dark:bg-stone-800', 'text-stone-900', 'dark:text-stone-100', 'shadow-xs');
-                        btn.classList.remove('text-stone-500', 'dark:text-stone-400');
-                    } else {
-                        btn.classList.remove('bg-white', 'dark:bg-stone-800', 'text-stone-900', 'dark:text-stone-100', 'shadow-xs');
-                        btn.classList.add('text-stone-500', 'dark:text-stone-400');
-                    }
-                });
-
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
-                });
-
-                document.querySelectorAll('[data-i18n-html]').forEach(el => {
-                    const key = el.getAttribute('data-i18n-html');
-                    if (Object.prototype.hasOwnProperty.call(dict, key)) el.innerHTML = dict[key];
-                });
-
-                const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(dict.mail_subject)}`;
-                if (heroEmailBtn) heroEmailBtn.href = mailtoHref;
-                if (directEmailBtn) directEmailBtn.href = mailtoHref;
-            }
-
-            function switchLanguageWithFade(lang) {
-                if (lang === currentLang) { syncLanguageUrl(lang); return; }
-                const fadeTargets = document.querySelectorAll('.lang-fade');
-                fadeTargets.forEach(el => el.classList.add('switching'));
-                setTimeout(() => {
-                    applyTranslations(lang, true);
-                    fadeTargets.forEach(el => el.classList.remove('switching'));
-                }, 140);
-            }
-
-            langBtns.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    switchLanguageWithFade(btn.dataset.langBtn);
-                });
-            });
-
-            window.addEventListener('popstate', () => {
-                const urlLang = getLanguageFromUrl();
-                if (urlLang && urlLang !== currentLang) applyTranslations(urlLang, false);
-            });
-
-            window.addEventListener('hashchange', () => {
-                const hashLang = window.location.hash.replace('#', '').toLowerCase();
-                if ((hashLang === 'en' || hashLang === 'id') && hashLang !== currentLang) switchLanguageWithFade(hashLang);
-            });
-
-            // Copy Email Handler
-            if (copyEmailBtn && toast) {
-                copyEmailBtn.addEventListener('click', () => {
-                    const tempInput = document.createElement('input');
-                    tempInput.value = targetEmail;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(tempInput);
-                    toast.classList.remove('hidden');
-                    toast.classList.add('flex');
-                    setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2400);
-                });
-            }
-
-            // Floating shapes parallax on scroll
-            const floatingShapes = document.querySelectorAll('.floating-shape');
-            if (floatingShapes.length > 0) {
-                window.addEventListener('scroll', () => {
-                    const scrolled = window.pageYOffset;
-                    floatingShapes.forEach((shape, index) => {
-                        const speed = 0.03 + (index * 0.015);
-                        shape.style.transform = `translateY(${scrolled * speed}px)`;
-                    });
-                }, { passive: true });
-            }
-
-            const hasUrlLang = Boolean(getLanguageFromUrl());
-            applyTranslations(currentLang, hasUrlLang);
-        })();
-    </script>
+<script>
+(function(){
+var EMAIL='habibimron1508@gmail.com';
+var T={
+id:{
+skip:'Langsung ke konten utama',nav_services:'Layanan',nav_stack:'Teknologi',nav_approach:'Cara Kerja',nav_contact:'Kontak',
+hero_title:'Membangun dan memperbaiki situs web yang andal, <em>efisien, dan tepat sasaran.</em>',
+hero_p1:'Halo, saya <b>Habib Nugroho</b>, programmer dan praktisi IT dari Indonesia. Saya membuat dan mengelola situs berbasis <b>WordPress, Shopify, dan Laravel</b>.',
+hero_p2:'Dengan <b>Claude, ChatGPT, dan Gemini</b> yang saya arahkan sendiri, saya juga bisa membangun website atau web app dengan bahasa dan stack lain sesuai kebutuhan Anda.',
+hero_cta_email:'Diskusi via Email',hero_cta_services:'Lihat Layanan',trust_response:'Respons < 24 jam',
+card_header:'Ringkasan Keahlian',card_badge:'Siap membantu',
+card1_t:'WordPress, Shopify & Laravel',card1_d:'Website bisnis, toko online, hingga sistem web kustom.',
+card2_t:'Web & app fleksibel',card2_d:'Stack teknologi menyesuaikan kebutuhan proyek Anda.',
+card3_t:'Perbaikan & solusi IT',card3_d:'Troubleshooting, optimasi kecepatan, dan dukungan IT.',
+srv_eyebrow:'Layanan Utama',srv_heading:'Pembuatan dan perbaikan situs untuk berbagai kebutuhan',
+srv_sub:'Mulai dari nol atau merapikan sistem yang sudah berjalan, hasilnya harus stabil dan mudah dipakai.',
+srv1_t:'WordPress, Shopify & Laravel',srv1_d:'Website profil usaha, toko online siap jualan, hingga aplikasi web kustom berbasis Laravel dengan struktur rapi dan panel admin yang mudah Anda kelola.',
+srv2_t:'Website & web app fleksibel',srv2_d:'Keahlian coding saya digabung dengan Claude, ChatGPT, dan Gemini untuk membangun situs atau web app dengan stack apa pun sesuai spesifikasi Anda.',
+srv3_t:'Perbaikan situs & bantuan IT',srv3_d:'Website error, bug tampilan, loading lambat, pindah hosting atau domain, dan kendala IT harian, dengan solusi cepat dan biaya terjangkau.',
+tag_opt:'Optimasi',tag_mig:'Migrasi',srv_cta_text:'Butuh yang tidak tercantum di atas?',srv_cta_btn:'Ceritakan kebutuhan Anda',
+tech_eyebrow:'Platform & AI',tech_heading:'Perangkat yang saya pakai setiap hari',tech_note:'Fondasi pemrograman yang kuat, dibantu AI modern.',
+grp_platform:'Platform',grp_ai:'Asisten AI',tag_cms:'CMS & tema kustom',tag_ecom:'Toko online & Liquid',tag_php:'Aplikasi web PHP',
+tag_ai1:'Kode & arsitektur',tag_ai2:'Logika & debugging',tag_ai3:'Riset & lintas stack',
+app_eyebrow:'Cara Kerja',app_heading:'Mengapa bekerja dengan saya?',
+a1_t:'Solusi yang tepat guna',a1_d:'Saya analisis kebutuhan Anda dulu, lalu rekomendasikan teknologi yang pas. Tidak berlebihan.',
+a2_t:'Fleksibel dengan bantuan AI',a2_d:'Claude, ChatGPT, dan Gemini mempercepat pengerjaan. AI dan stack bisa disesuaikan dengan preferensi Anda.',
+a3_t:'Harga terjangkau',a3_d:'Alur kerja efisien menjaga biaya pembuatan dan perbaikan situs tetap ramah untuk personal maupun UMKM.',
+a4_t:'Komunikasi mudah dipahami',a4_d:'Progres dijelaskan dengan bahasa biasa, dari tahap awal sampai website online.',
+p1_t:'Konsultasi & analisis',p1_d:'Memahami kebutuhan, mengevaluasi situs yang ada, dan merencanakan solusi.',
+p2_t:'Pengembangan cepat',p2_d:'Membangun dengan coding berbantuan AI, review kode, dan praktik modern.',
+p3_t:'Testing & launch',p3_d:'QA menyeluruh, optimasi performa, dan deploy dengan dukungan setelah launch.',
+cnt_eyebrow:'Mulai Konsultasi',cnt_title:'Punya rencana membuat situs, atau ada kendala IT?',
+cnt_desc:'Situs baru, situs bermasalah, atau kebutuhan IT lain: tulis ke <b>habibimron1508@gmail.com</b>. Saya bantu cari solusi yang tepat dengan harga terjangkau.',
+cnt_btn_email:'Kirim email',cnt_btn_copy:'Salin alamat email',cnt_alt:'Atau lewat:',
+footer_left:'Habib Nugroho — Web Developer & Praktisi IT Indonesia',
+toast:'Alamat email disalin.',subject:'Konsultasi Website / IT',title:'Habib Nugroho — Web Developer & Praktisi IT Indonesia'
+},
+en:{
+skip:'Skip to main content',nav_services:'Services',nav_stack:'Tech Stack',nav_approach:'Approach',nav_contact:'Contact',
+hero_title:'Building and fixing websites that are reliable, <em>efficient, and built to purpose.</em>',
+hero_p1:'Hi, I am <b>Habib Nugroho</b>, a programmer and IT practitioner in Indonesia. I build and manage websites on <b>WordPress, Shopify, and Laravel</b>.',
+hero_p2:'With <b>Claude, ChatGPT, and Gemini</b> under my direction, I can also build websites and web apps in other languages and stacks to fit what you need.',
+hero_cta_email:'Discuss via Email',hero_cta_services:'See Services',trust_response:'Response < 24 hrs',
+card_header:'Expertise Overview',card_badge:'Available',
+card1_t:'WordPress, Shopify & Laravel',card1_d:'Business sites, online stores, and custom web systems.',
+card2_t:'Flexible web & apps',card2_d:'The tech stack follows your project, not the other way round.',
+card3_t:'Fixes & IT solutions',card3_d:'Troubleshooting, speed optimization, and IT support.',
+srv_eyebrow:'Core Services',srv_heading:'Building and repairing websites for every need',
+srv_sub:'Starting from scratch or tidying a running system, the result should be stable and easy to use.',
+srv1_t:'WordPress, Shopify & Laravel',srv1_d:'Company sites, ready-to-sell online stores, and custom Laravel web apps with a clean structure and an admin panel you can manage yourself.',
+srv2_t:'Flexible website & web app',srv2_d:'My coding skills combined with Claude, ChatGPT, and Gemini to build sites or web apps on any stack, to your specification.',
+srv3_t:'Site repair & IT support',srv3_d:'Broken sites, layout bugs, slow loading, hosting or domain moves, and day-to-day IT problems, solved quickly at a fair price.',
+tag_opt:'Optimization',tag_mig:'Migration',srv_cta_text:'Need something not listed above?',srv_cta_btn:'Tell me what you need',
+tech_eyebrow:'Platforms & AI',tech_heading:'Tools I use every day',tech_note:'Strong programming fundamentals, backed by modern AI.',
+grp_platform:'Platforms',grp_ai:'AI assistants',tag_cms:'CMS & custom themes',tag_ecom:'E-commerce & Liquid',tag_php:'PHP web apps',
+tag_ai1:'Code & architecture',tag_ai2:'Logic & debugging',tag_ai3:'Research & multi-stack',
+app_eyebrow:'How I Work',app_heading:'Why work with me?',
+a1_t:'Right-fit solutions',a1_d:'I look at your requirements first, then recommend the technology that fits. No over-engineering.',
+a2_t:'Flexible with AI',a2_d:'Claude, ChatGPT, and Gemini speed up the work. I can adapt the AI tools and stack to your preference.',
+a3_t:'Fair pricing',a3_d:'An efficient workflow keeps the cost of building and repairing sites friendly for individuals and small businesses.',
+a4_t:'Clear communication',a4_d:'Progress explained in plain language, from the first call to a live website.',
+p1_t:'Consultation & analysis',p1_d:'Understanding needs, reviewing the existing site, and planning the solution.',
+p2_t:'Rapid development',p2_d:'Building with AI-assisted coding, code review, and modern practices.',
+p3_t:'Testing & launch',p3_d:'Thorough QA, performance tuning, and deployment with post-launch support.',
+cnt_eyebrow:'Start a Consultation',cnt_title:'Planning a new site, or stuck on an IT problem?',
+cnt_desc:'A new site, a broken site, or any other IT need: write to <b>habibimron1508@gmail.com</b>. I will help find the right solution at a fair price.',
+cnt_btn_email:'Send an email',cnt_btn_copy:'Copy email address',cnt_alt:'Or reach me on:',
+footer_left:'Habib Nugroho — Web Developer & IT Practitioner Indonesia',
+toast:'Email address copied.',subject:'Website / IT Consultation',title:'Habib Nugroho — Web Developer & IT Practitioner Indonesia'
+}};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='id')return q}catch(e){}return get('lang')==='en'?'en':'id'})();
+function apply(l){
+ var d=T[l];lang=l;document.documentElement.lang=l;document.title=d.title;
+ document.querySelectorAll('[data-i18n]').forEach(function(el){if(d[el.dataset.i18n]!=null)el.textContent=d[el.dataset.i18n]});
+ document.querySelectorAll('[data-i18n-html]').forEach(function(el){if(d[el.dataset.i18nHtml]!=null)el.innerHTML=d[el.dataset.i18nHtml]});
+ document.querySelectorAll('[data-lang-btn]').forEach(function(a){a.setAttribute('aria-current',a.dataset.langBtn===l?'true':'false')});
+ var m='mailto:'+EMAIL+'?subject='+encodeURIComponent(d.subject);
+ document.getElementById('hero-email-btn').href=m;document.getElementById('direct-email-btn').href=m;
+ set('lang',l);
+}
+document.querySelectorAll('[data-lang-btn]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var l=a.dataset.langBtn;apply(l);try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(x){}})});
+apply(lang);
+var root=document.documentElement;
+document.getElementById('theme-toggle').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);set('theme',n)});
+var mb=document.getElementById('menu-btn'),menu=document.getElementById('menu');
+mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+var toast=document.getElementById('toast'),tt;
+document.getElementById('copy-email-btn').addEventListener('click',function(){
+ function done(){toast.textContent=T[lang].toast;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2400)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(EMAIL).then(done,done)}else{done()}
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
