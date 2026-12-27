@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habib Imron Cahyo Nugroho — Senior Web Developer, Technical SEO, Web Security &amp; Optimization Specialist</title>
+  <meta name="description" content="Portfolio of Habib Imron Cahyo Nugroho, Senior Web Developer, Technical SEO, Web Security &amp; Optimization Specialist from Malang, Indonesia. WordPress, Shopify, Laravel, React, Core Web Vitals &amp; Cloudflare.">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            editorial: {
+              lightBg: '#FAFAFA',
+              lightSurface: '#FFFFFF',
+              lightInk: '#111827',
+              lightMuted: '#4B5563',
+              lightBorder: '#E5E7EB',
+              darkBg: '#0D1117',
+              darkSurface: '#161B22',
+              darkInk: '#F3F4F6',
+              darkMuted: '#9CA3AF',
+              darkBorder: '#30363D',
+              accent: '#9B1C31',
+              accentDark: '#E11D48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base editorial refinements */
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom scrollbar for subtle editorial feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.55);
+    }
+    /* Modal animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Active filter pill transition */
+    .filter-pill.active {
+      background-color: #111827;
+      color: #FFFFFF;
+      border-color: #111827;
+    }
+    .dark .filter-pill.active {
+      background-color: #F3F4F6;
+      color: #0D1117;
+      border-color: #F3F4F6;
+    }
+  </style>
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('habib-theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-editorial-lightBg text-editorial-lightInk dark:bg-editorial-darkBg dark:text-editorial-darkInk transition-colors duration-200 selection:bg-editorial-accent selection:text-white">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-40 w-full bg-editorial-lightBg/90 dark:bg-editorial-darkBg/90 backdrop-blur-md border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded bg-editorial-lightInk dark:bg-editorial-darkInk text-white dark:text-editorial-darkBg font-mono font-medium text-xs flex items-center justify-center tracking-tighter">
+          HN
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-sm tracking-tight">Habib Nugroho</span>
+          <span class="hidden sm:block font-mono text-[10px] text-editorial-lightMuted dark:text-editorial-darkMuted uppercase tracking-wider">Web Dev &amp; SEO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-editorial-lightMuted dark:text-editorial-darkMuted">
+        <a href="#services" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors" data-i18n="nav.services">Layanan</a>
+        <a href="#works" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors" data-i18n="nav.works">Karya</a>
+        <a href="#experience" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors" data-i18n="nav.experience">Pengalaman</a>
+        <a href="#skills" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors" data-i18n="nav.skills">Keahlian</a>
+        <a href="#contact" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors" data-i18n="nav.contact">Kontak</a>
+      </nav>
+
+      <!-- Utility Controls: Language Toggle, Theme Toggle, Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <!-- Bilingual Toggle (ID / EN) -->
+        <div class="inline-flex items-center p-0.5 rounded border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-id-btn" onclick="setLanguage('id')" class="px-2.5 py-1 text-xs font-mono font-medium rounded-sm transition-colors">ID</button>
+          <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-mono font-medium rounded-sm transition-colors">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="w-9 h-9 inline-flex items-center justify-center rounded border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface hover:border-editorial-lightInk dark:hover:border-editorial-darkInk transition-colors" aria-label="Toggle light/dark mode">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 inline-flex items-center justify-center rounded border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface" aria-label="Open menu">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface px-4 py-4 space-y-1">
+      <a href="#services" onclick="closeMobileMenu()" class="block px-3 py-2 rounded text-sm font-medium hover:bg-editorial-lightBg dark:hover:bg-editorial-darkBg" data-i18n="nav.services">Layanan</a>
+      <a href="#works" onclick="closeMobileMenu()" class="block px-3 py-2 rounded text-sm font-medium hover:bg-editorial-lightBg dark:hover:bg-editorial-darkBg" data-i18n="nav.works">Karya</a>
+      <a href="#experience" onclick="closeMobileMenu()" class="block px-3 py-2 rounded text-sm font-medium hover:bg-editorial-lightBg dark:hover:bg-editorial-darkBg" data-i18n="nav.experience">Pengalaman</a>
+      <a href="#skills" onclick="closeMobileMenu()" class="block px-3 py-2 rounded text-sm font-medium hover:bg-editorial-lightBg dark:hover:bg-editorial-darkBg" data-i18n="nav.skills">Keahlian</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded text-sm font-medium hover:bg-editorial-lightBg dark:hover:bg-editorial-darkBg" data-i18n="nav.contact">Kontak</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO SECTION -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Main Column -->
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-editorial-accent dark:text-editorial-accentDark mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-editorial-accent dark:bg-editorial-accentDark"></span>
+            <span data-i18n="hero.location">Malang, Jawa Timur, Indonesia — Remote Worldwide</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] mb-4">
+            Habib Imron Cahyo Nugroho
+          </h1>
+          <p class="font-display text-lg sm:text-xl font-medium text-editorial-lightMuted dark:text-editorial-darkMuted mb-6" data-i18n="hero.role">
+            Senior Web Developer, Technical SEO, Keamanan &amp; Optimasi Situs
+          </p>
+
+          <p class="text-base sm:text-lg leading-relaxed text-editorial-lightMuted dark:text-editorial-darkMuted max-w-2xl mb-8" data-i18n="hero.summary">
+            Berpengalaman lebih dari 10 tahun dalam membangun, mengoptimasi, dan memelihara situs web maupun toko online. Berfokus pada ekosistem WordPress, Shopify, Laravel, PHP, Node.js, dan React, dengan rekam jejak kerja jarak jauh untuk agensi dan klien di Australia.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:habibimron1508@gmail.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-editorial-lightInk dark:bg-editorial-darkInk text-white dark:text-editorial-darkBg text-sm font-medium hover:bg-editorial-accent dark:hover:bg-editorial-accentDark dark:hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+              </svg>
+              <span data-i18n="hero.ctaEmail">Kirim Email</span>
+            </a>
+            <a href="#works" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface text-sm font-medium hover:border-editorial-lightInk dark:hover:border-editorial-darkInk transition-colors">
+              <span data-i18n="hero.ctaWorks">Lihat 20 Proyek Klien</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/>
+              </svg>
+            </a>
+            <a href="https://github.com/habibimroncn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded border border-editorial-lightBorder dark:border-editorial-darkBorder text-sm font-mono hover:border-editorial-lightInk dark:hover:border-editorial-darkInk transition-colors">
+              <span>GitHub</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Editorial Metadata Card -->
+        <aside class="lg:col-span-4 border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-editorial-lightMuted dark:text-editorial-darkMuted pb-3 mb-4 border-b border-editorial-lightBorder dark:border-editorial-darkBorder" data-i18n="hero.metaTitle">
+            Ringkasan Profil
+          </div>
+          <dl class="space-y-4 text-sm">
+            <div class="flex justify-between items-baseline gap-4 border-b border-editorial-lightBorder/70 dark:border-editorial-darkBorder/70 pb-3">
+              <dt class="text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="meta.expLabel">Pengalaman</dt>
+              <dd class="font-mono font-medium text-right" data-i18n="meta.expValue">10+ Tahun</dd>
+            </div>
+            <div class="flex justify-between items-baseline gap-4 border-b border-editorial-lightBorder/70 dark:border-editorial-darkBorder/70 pb-3">
+              <dt class="text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="meta.focusLabel">Fokus Utama</dt>
+              <dd class="font-medium text-right">Core Web Vitals &amp; SEO</dd>
+            </div>
+            <div class="flex justify-between items-baseline gap-4 border-b border-editorial-lightBorder/70 dark:border-editorial-darkBorder/70 pb-3">
+              <dt class="text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="meta.clientsLabel">Klien Terdokumentasi</dt>
+              <dd class="font-mono font-medium text-right" data-i18n="meta.clientsValue">20 Situs Australia</dd>
+            </div>
+            <div class="flex justify-between items-baseline gap-4 border-b border-editorial-lightBorder/70 dark:border-editorial-darkBorder/70 pb-3">
+              <dt class="text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="meta.phoneLabel">Telepon</dt>
+              <dd class="font-mono text-right"><a href="tel:082232118521" class="hover:text-editorial-accent dark:hover:text-editorial-accentDark">082232118521</a></dd>
+            </div>
+            <div class="flex justify-between items-baseline gap-4">
+              <dt class="text-editorial-lightMuted dark:text-editorial-darkMuted">Email</dt>
+              <dd class="font-mono text-xs text-right break-all"><a href="mailto:habibimron1508@gmail.com" class="hover:text-editorial-accent dark:hover:text-editorial-accentDark">habibimron1508@gmail.com</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION ("HOW I CAN HELP") -->
+    <section id="services" class="py-16 sm:py-20 border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2">01 / <span data-i18n="services.kicker">Layanan</span></span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="services.title">Layanan &amp; Keahlian</h2>
+        </div>
+        <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted max-w-md" data-i18n="services.subtitle">
+          Pengembangan situs web yang cepat, aman, terstruktur, dan mudah dikelola oleh tim internal Anda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-editorial-lightBorder dark:border-editorial-darkBorder">
+        <!-- Service 1 -->
+        <div class="p-6 border-r border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface">
+          <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted block mb-4">01</span>
+          <h3 class="font-display font-bold text-base mb-2">WordPress</h3>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="services.wp">
+            Pembuatan situs profil perusahaan, blog, toko online WooCommerce, pengembangan tema dan plugin kustom, serta implementasi desain ke Elementor.
+          </p>
+        </div>
+        <!-- Service 2 -->
+        <div class="p-6 border-r border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface">
+          <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted block mb-4">02</span>
+          <h3 class="font-display font-bold text-base mb-2">Shopify</h3>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="services.shopify">
+            Penyiapan toko e-commerce Shopify dan kustomisasi tema menggunakan Liquid untuk memastikan performa yang ringan dan pengalaman belanja yang optimal.
+          </p>
+        </div>
+        <!-- Service 3 -->
+        <div class="p-6 border-r border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface">
+          <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted block mb-4">03</span>
+          <h3 class="font-display font-bold text-base mb-2">Laravel</h3>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="services.laravel">
+            Pengembangan dasbor administrasi dan aplikasi web bisnis menggunakan PHP, Laravel, serta perancangan basis data yang terstruktur.
+          </p>
+        </div>
+        <!-- Service 4 -->
+        <div class="p-6 border-r border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface">
+          <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted block mb-4">04</span>
+          <h3 class="font-display font-bold text-base mb-2" data-i18n="services.maintTitle">Perbaikan &amp; Pemeliharaan</h3>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="services.maint">
+            Penanganan bug, optimasi kecepatan (Core Web Vitals), pencadangan data berkala, konfigurasi Cloudflare, dan peningkatan keamanan situs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORKS (20 CLIENT WEBSITES) -->
+    <section id="works" class="py-16 sm:py-20 border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2">02 / <span data-i18n="works.kicker">Portofolio Klien</span></span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="works.title">Situs Web yang Pernah Dikerjakan</h2>
+        </div>
+        <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted max-w-md" data-i18n="works.subtitle">
+          Klik salah satu situs untuk melihat tangkapan layar penuh, tautan langsung, dan 6 poin rincian pekerjaan.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filter-container" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- 20 Client Websites Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="py-16 sm:py-20 border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Experience Column -->
+        <div class="lg:col-span-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2">03 / <span data-i18n="exp.kicker">Rekam Jejak</span></span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-10" data-i18n="exp.title">Pengalaman Kerja</h2>
+
+          <div class="space-y-10 border-l border-editorial-lightBorder dark:border-editorial-darkBorder pl-6 sm:pl-8 relative">
+            <!-- Job 1 -->
+            <article class="relative">
+              <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-editorial-accent dark:bg-editorial-accentDark ring-4 ring-editorial-lightBg dark:ring-editorial-darkBg"></span>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                <h3 class="font-display font-bold text-lg">Remote Web Developer</h3>
+                <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted">2020 — 2026</span>
+              </div>
+              <p class="text-sm font-medium text-editorial-accent dark:text-editorial-accentDark mb-4">
+                Interact &amp; Co (<a href="https://interactandco.au/" target="_blank" rel="noopener noreferrer" class="underline decoration-dotted underline-offset-4">interactandco.au</a>) &amp; Dedicated IT (dedicated-it.com) · Remote, Australia
+              </p>
+              <ul class="space-y-2.5 text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed list-disc pl-4" id="exp-job1-list">
+                <!-- Populated via JS for bilingual switching -->
+              </ul>
+            </article>
+
+            <!-- Job 2 -->
+            <article class="relative">
+              <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-editorial-lightBorder dark:bg-editorial-darkBorder ring-4 ring-editorial-lightBg dark:ring-editorial-darkBg"></span>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                <h3 class="font-display font-bold text-lg">Web Developer</h3>
+                <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted">2015 — 2019</span>
+              </div>
+              <p class="text-sm font-medium text-editorial-lightInk dark:text-editorial-darkInk mb-4">
+                Indosoft (indo-soft.com) · Full-time
+              </p>
+              <ul class="space-y-2.5 text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed list-disc pl-4" id="exp-job2-list">
+                <!-- Populated via JS -->
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Education & Languages Sidebar -->
+        <div class="lg:col-span-4 space-y-10">
+          <!-- Education -->
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2" data-i18n="edu.kicker">Pendidikan</span>
+            <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+              <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted block mb-2">2010 — 2014</span>
+              <h3 class="font-display font-bold text-base mb-1" data-i18n="edu.degree">Sarjana Teknik Informatika (S.Kom.)</h3>
+              <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted mb-2">Universitas Brawijaya</p>
+              <p class="text-xs font-mono text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="edu.faculty">Fakultas Ilmu Komputer (filkom.ub.ac.id) · Malang</p>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2" data-i18n="langSec.kicker">Bahasa</span>
+            <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6 space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1">
+                  <span>Bahasa Indonesia</span>
+                  <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="langSec.idLevel">Native</span>
+                </div>
+                <p class="text-xs text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="langSec.idDesc">Penutur asli</p>
+              </div>
+              <div class="border-t border-editorial-lightBorder dark:border-editorial-darkBorder pt-4">
+                <div class="flex justify-between text-sm font-medium mb-1">
+                  <span>English</span>
+                  <span class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="langSec.enLevel">Professional</span>
+                </div>
+                <p class="text-xs text-editorial-lightMuted dark:text-editorial-darkMuted" data-i18n="langSec.enDesc">Komunikasi tertulis, dokumentasi teknis, dan kerja remote klien internasional</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS & PERSONAL PROJECTS -->
+    <section id="skills" class="py-16 sm:py-20 border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2">04 / <span data-i18n="skills.kicker">Kompetensi</span></span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="skills.title">Keahlian Teknis &amp; Proyek Pilihan</h2>
+      </div>
+
+      <!-- Technical Skills Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-editorial-lightMuted dark:text-editorial-darkMuted mb-3" data-i18n="skills.cat1">Bahasa &amp; Framework</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">PHP</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">JavaScript (Node.js, React)</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Laravel</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">HTML5</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">CSS3</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Rust / WebAssembly</span>
+          </div>
+        </div>
+
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-editorial-lightMuted dark:text-editorial-darkMuted mb-3" data-i18n="skills.cat2">CMS &amp; E-Commerce</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">WordPress (Custom Themes &amp; Plugins)</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Elementor</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">WooCommerce</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">YITH Ajax Filter</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Shopify (Liquid)</span>
+          </div>
+        </div>
+
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-editorial-lightMuted dark:text-editorial-darkMuted mb-3" data-i18n="skills.cat3">Performa, SEO &amp; Cloud</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Technical SEO</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Core Web Vitals (LCP, INP, CLS)</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Google PageSpeed Insights</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Cloudflare (DNS, Caching, Security)</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">LiteSpeed Cache</span>
+          </div>
+        </div>
+
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-editorial-lightMuted dark:text-editorial-darkMuted mb-3" data-i18n="skills.cat4">Tools &amp; Alur Kerja</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Git / GitHub</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">Windows Dev (PowerShell / Batch)</span>
+            <span class="px-2.5 py-1 text-xs font-mono rounded border border-editorial-lightBorder dark:border-editorial-darkBorder">AI-Assisted Dev (Claude, ChatGPT, Gemini)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Personal Projects -->
+      <h3 class="font-display font-bold text-lg mb-5" data-i18n="personal.title">Proyek Pilihan (Personal &amp; R&amp;D)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-editorial-accent dark:text-editorial-accentDark block mb-2">WordPress Plugin</span>
+          <h4 class="font-display font-bold text-base mb-2">Elementor Section Scheduler &amp; Auto Cache Purge</h4>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="personal.p1">
+            Plugin kustom untuk menjadwalkan visibilitas section berdasarkan hari, tanggal, dan waktu yang terintegrasi dengan pembersihan cache otomatis pada LiteSpeed Cache.
+          </p>
+        </div>
+
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-editorial-accent dark:text-editorial-accentDark block mb-2">Rust / WebAssembly</span>
+          <h4 class="font-display font-bold text-base mb-2">Portfolio &amp; Static Sites Porting</h4>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="personal.p2">
+            Mengembangkan situs portofolio dwibahasa (habibimroncn.github.io) serta memigrasikan proyek web statis ke dalam ekosistem Rust/WebAssembly.
+          </p>
+        </div>
+
+        <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-6">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-editorial-accent dark:text-editorial-accentDark block mb-2">Web App</span>
+          <h4 class="font-display font-bold text-base mb-2">PantauPangan &amp; Price Comparison</h4>
+          <p class="text-sm text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="personal.p3">
+            Aplikasi web interaktif untuk pemantauan harga bahan pokok serta perbandingan harga ritel secara real-time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block mb-2">05 / <span data-i18n="contact.kicker">Kontak</span></span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-3" data-i18n="contact.title">Diskusi Proyek &amp; Konsultasi</h2>
+          <p class="text-sm sm:text-base text-editorial-lightMuted dark:text-editorial-darkMuted leading-relaxed" data-i18n="contact.desc">
+            Silakan hubungi saya melalui email atau telepon untuk kebutuhan pembuatan situs web, pemeliharaan teknis, optimasi kecepatan, keamanan, maupun SEO.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a href="mailto:habibimron1508@gmail.com" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-editorial-lightInk dark:bg-editorial-darkInk text-white dark:text-editorial-darkBg text-sm font-medium hover:bg-editorial-accent dark:hover:bg-editorial-accentDark dark:hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+            </svg>
+            <span>habibimron1508@gmail.com</span>
+          </a>
+          <a href="tel:082232118521" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-editorial-lightBorder dark:border-editorial-darkBorder text-sm font-mono hover:border-editorial-lightInk dark:hover:border-editorial-darkInk transition-colors">
+            <span>0822-3211-8521</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean, Simple Footer -->
+  <footer class="border-t border-editorial-lightBorder dark:border-editorial-darkBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-editorial-lightMuted dark:text-editorial-darkMuted font-mono">
+      <div>&copy; 2026 Habib Imron Cahyo Nugroho</div>
+      <div class="flex items-center gap-5">
+        <a href="https://habibimroncn.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors">Portfolio</a>
+        <a href="https://github.com/habibimroncn" target="_blank" rel="noopener noreferrer" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors">GitHub</a>
+        <a href="mailto:habibimron1508@gmail.com" class="hover:text-editorial-lightInk dark:hover:text-editorial-darkInk transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-animate w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded bg-editorial-lightSurface dark:bg-editorial-darkSurface border border-editorial-lightBorder dark:border-editorial-darkBorder shadow-2xl">
+      <!-- Modal Header -->
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 py-4 border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface/95 dark:bg-editorial-darkSurface/95 backdrop-blur-sm">
+        <div class="min-w-0">
+          <span id="modal-category" class="font-mono text-[10px] uppercase tracking-widest text-editorial-accent dark:text-editorial-accentDark block"></span>
+          <h3 id="modal-title" class="font-display font-bold text-lg truncate"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded border border-editorial-lightBorder dark:border-editorial-darkBorder hover:bg-editorial-lightBg dark:hover:bg-editorial-darkBg transition-colors" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Screenshot -->
+      <div class="border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightBg dark:bg-editorial-darkBg aspect-[4/3] w-full overflow-hidden relative" id="modal-image-container">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+          <div class="font-mono text-xs text-editorial-lightMuted dark:text-editorial-darkMuted break-all" id="modal-url-text"></div>
+          <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-editorial-lightInk dark:bg-editorial-darkInk text-white dark:text-editorial-darkBg text-xs font-medium hover:bg-editorial-accent dark:hover:bg-editorial-accentDark dark:hover:text-white transition-colors shrink-0">
+            <span data-i18n="modal.visit">Kunjungi Situs</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/>
+            </svg>
+          </a>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-editorial-lightMuted dark:text-editorial-darkMuted mb-4" data-i18n="modal.scopeTitle">Ringkasan Detail Pekerjaan</h4>
+          <ol id="modal-scope-list" class="space-y-2.5 text-sm leading-relaxed text-editorial-lightInk dark:text-editorial-darkInk list-decimal pl-5">
+            <!-- Populated dynamically -->
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // -------------------------------------------------------------------------
+    // DATA: 20 Client Websites & Translations
+    // -------------------------------------------------------------------------
+    const CATEGORIES = [
+      { id: 'All', labelId: 'Semua', labelEn: 'All' },
+      { id: 'E-Commerce & Retail', labelId: 'E-Commerce & Ritel', labelEn: 'E-Commerce & Retail' },
+      { id: 'Corporate & Services', labelId: 'Korporat & Layanan', labelEn: 'Corporate & Services' },
+      { id: 'Automotive & Marine', labelId: 'Otomotif & Kelautan', labelEn: 'Automotive & Marine' },
+      { id: 'Health & Legal', labelId: 'Kesehatan & Hukum', labelEn: 'Health & Legal' },
+      { id: 'Education & Community', labelId: 'Pendidikan & Komunitas', labelEn: 'Education & Community' },
+    ];
+
+    const CLIENT_SITES = [
+      { url: 'https://www.ccgwa.com.au/', domain: 'ccgwa.com.au', category: 'Corporate & Services' },
+      { url: 'https://interactandco.au/', domain: 'interactandco.au', category: 'Corporate & Services' },
+      { url: 'https://www.avoca.com.au/', domain: 'avoca.com.au', category: 'E-Commerce & Retail' },
+      { url: 'https://www.bedroom-gallery.com.au/', domain: 'bedroom-gallery.com.au', category: 'E-Commerce & Retail' },
+      { url: 'https://canningtonrv.au/', domain: 'canningtonrv.au', category: 'Automotive & Marine' },
+      { url: 'https://chiversmarine.com.au/', domain: 'chiversmarine.com.au', category: 'Automotive & Marine' },
+      { url: 'https://classiccarsandcoffee.com.au/', domain: 'classiccarsandcoffee.com.au', category: 'Automotive & Marine' },
+      { url: 'https://girrawheenshs.wa.edu.au/', domain: 'girrawheenshs.wa.edu.au', category: 'Education & Community' },
+      { url: 'https://paytons.com.au/', domain: 'paytons.com.au', category: 'E-Commerce & Retail' },
+      { url: 'https://www.marinemasters.com.au/', domain: 'marinemasters.com.au', category: 'Automotive & Marine' },
+      { url: 'https://trevorscarpets.com.au/', domain: 'trevorscarpets.com.au', category: 'E-Commerce & Retail' },
+      { url: 'https://newhorizonwealth.au/', domain: 'newhorizonwealth.au', category: 'Corporate & Services' },
+      { url: 'https://www.offtraq.com.au/', domain: 'offtraq.com.au', category: 'Automotive & Marine' },
+      { url: 'https://perthhearing.com.au/', domain: 'perthhearing.com.au', category: 'Health & Legal' },
+      { url: 'https://rightsidelegalwa.com.au/', domain: 'rightsidelegalwa.com.au', category: 'Health & Legal' },
+      { url: 'https://reshapebodysculpting.com.au/', domain: 'reshapebodysculpting.com.au', category: 'Health & Legal' },
+      { url: 'https://tcwa.com.au/', domain: 'tcwa.com.au', category: 'Education & Community' },
+      { url: 'https://theplumbingandgasheroes.com.au/', domain: 'theplumbingandgasheroes.com.au', category: 'Corporate & Services' },
+      { url: 'https://wdw.com.au/', domain: 'wdw.com.au', category: 'E-Commerce & Retail' },
+      { url: 'https://pjdguitars.com.au/', domain: 'pjdguitars.com.au', category: 'E-Commerce & Retail' },
+    ];
+
+    const SCOPE_OF_WORK = {
+      id: [
+        'Perbaikan & pemeliharaan: penanganan bug, optimasi kecepatan, dan pencadangan data berkala.',
+        'Pengembangan plugin kustom untuk mendukung kebutuhan fitur spesifik klien.',
+        'Implementasi desain fitur hasil AI ke dalam template Elementor.',
+        'Perbaikan tata letak responsif pada perangkat desktop, tablet, dan seluler.',
+        'Peningkatan keamanan dan perlindungan celah situs web.',
+        'Optimasi SEO, Aksesibilitas (Accessibility), dan Best Practices.'
+      ],
+      en: [
+        'Fixes & maintenance: bug resolution, speed optimization, and scheduled backups.',
+        'Custom plugin development tailored to specific client requirements.',
+        'Implementation of AI-generated design concepts into production Elementor templates.',
+        'Responsive layout refinements across desktop, tablet, and mobile devices.',
+        'Security improvements and website hardening.',
+        'SEO, Accessibility, and Best Practices optimization.'
+      ]
+    };
+
+    const TRANSLATIONS = {
+      id: {
+        'nav.services': 'Layanan',
+        'nav.works': 'Karya',
+        'nav.experience': 'Pengalaman',
+        'nav.skills': 'Keahlian',
+        'nav.contact': 'Kontak',
+        'hero.location': 'Malang, Jawa Timur, Indonesia — Remote Worldwide',
+        'hero.role': 'Senior Web Developer, Technical SEO, Keamanan & Optimasi Situs',
+        'hero.summary': 'Berpengalaman lebih dari 10 tahun dalam membangun, mengoptimasi, dan memelihara situs web maupun toko online. Berfokus pada ekosistem WordPress, Shopify, Laravel, PHP, Node.js, dan React, dengan rekam jejak kerja jarak jauh untuk agensi dan klien di Australia.',
+        'hero.ctaEmail': 'Kirim Email',
+        'hero.ctaWorks': 'Lihat 20 Proyek Klien',
+        'hero.metaTitle': 'Ringkasan Profil',
+        'meta.expLabel': 'Pengalaman',
+        'meta.expValue': '10+ Tahun',
+        'meta.focusLabel': 'Fokus Utama',
+        'meta.clientsLabel': 'Klien Terdokumentasi',
+        'meta.clientsValue': '20 Situs Australia',
+        'meta.phoneLabel': 'Telepon',
+        'services.kicker': 'Layanan',
+        'services.title': 'Layanan & Keahlian',
+        'services.subtitle': 'Pengembangan situs web yang cepat, aman, terstruktur, dan mudah dikelola oleh tim internal Anda.',
+        'services.wp': 'Pembuatan situs profil perusahaan, blog, toko online WooCommerce, pengembangan tema dan plugin kustom, serta implementasi desain ke Elementor.',
+        'services.shopify': 'Penyiapan toko e-commerce Shopify dan kustomisasi tema menggunakan Liquid untuk memastikan performa yang ringan dan pengalaman belanja yang optimal.',
+        'services.laravel': 'Pengembangan dasbor administrasi dan aplikasi web bisnis menggunakan PHP, Laravel, serta perancangan basis data yang terstruktur.',
+        'services.maintTitle': 'Perbaikan & Pemeliharaan',
+        'services.maint': 'Penanganan bug, optimasi kecepatan (Core Web Vitals), pencadangan data berkala, konfigurasi Cloudflare, dan peningkatan keamanan situs.',
+        'works.kicker': 'Portofolio Klien',
+        'works.title': 'Situs Web yang Pernah Dikerjakan',
+        'works.subtitle': 'Pilih salah satu situs untuk melihat tangkapan layar penuh, tautan langsung, dan 6 rincian pekerjaan.',
+        'card.viewDetails': 'Lihat detail',
+        'card.scopeBadge': '6 Poin Pekerjaan',
+        'exp.kicker': 'Rekam Jejak',
+        'exp.title': 'Pengalaman Kerja',
+        'edu.kicker': 'Pendidikan',
+        'edu.degree': 'Sarjana Teknik Informatika (S.Kom.)',
+        'edu.faculty': 'Fakultas Ilmu Komputer (filkom.ub.ac.id) · Malang',
+        'langSec.kicker': 'Bahasa',
+        'langSec.idLevel': 'Native',
+        'langSec.idDesc': 'Penutur asli',
+        'langSec.enLevel': 'Profesional',
+        'langSec.enDesc': 'Komunikasi tertulis, dokumentasi teknis, dan kerja jarak jauh dengan klien internasional',
+        'skills.kicker': 'Kompetensi',
+        'skills.title': 'Keahlian Teknis & Proyek Pilihan',
+        'skills.cat1': 'Bahasa & Framework',
+        'skills.cat2': 'CMS & E-Commerce',
+        'skills.cat3': 'Performa, SEO & Cloud',
+        'skills.cat4': 'Alat & Alur Kerja',
+        'personal.title': 'Proyek Pilihan (Personal & R&D)',
+        'personal.p1': 'Plugin WordPress untuk menjadwalkan tampilan section Elementor berdasarkan hari, tanggal, dan waktu, dilengkapi pembersihan cache otomatis pada LiteSpeed Cache.',
+        'personal.p2': 'Pengembangan situs portofolio dwibahasa (habibimroncn.github.io) serta migrasi proyek web statis ke ekosistem Rust/WebAssembly.',
+        'personal.p3': 'Aplikasi web untuk pemantauan harga bahan pokok dan perbandingan harga ritel secara real-time.',
+        'contact.kicker': 'Kontak',
+        'contact.title': 'Diskusi Proyek & Konsultasi',
+        'contact.desc': 'Silakan hubungi saya melalui email atau telepon untuk kebutuhan pembuatan situs web, pemeliharaan teknis, optimasi kecepatan, keamanan, maupun SEO.',
+        'modal.visit': 'Kunjungi Situs',
+        'modal.scopeTitle': 'Ringkasan Detail Pekerjaan',
+        'exp.job1': [
+          'Mengembangkan, memodifikasi, dan memelihara situs web klien berskala komersial dan e-commerce (termasuk paytons.com.au, classiccarsandcoffee.com.au, pjdguitars.com.au, trevorscarpets.com.au, dan avoca.com.au).',
+          'Melakukan audit dan optimasi Google PageSpeed Insights / Core Web Vitals (LCP, INP, CLS) serta standar aksesibilitas lintas perangkat.',
+          'Mengelola konfigurasi Cloudflare (DNS, proxy, caching, keamanan, Email Address Obfuscation) serta optimasi server dengan LiteSpeed Cache.',
+          'Mengimplementasikan sistem filter produk WooCommerce menggunakan YITH Ajax Product Filter serta membangun komponen antarmuka di Elementor.',
+          'Berkoordinasi langsung dengan tim manajemen, desainer, dan klien internasional terkait pembaruan teknis, privasi situs, analitik, dan pelaporan SEO bulanan.'
+        ],
+        'exp.job2': [
+          'Merancang dan membangun situs web serta aplikasi berbasis web menggunakan PHP, WordPress, dan Laravel sesuai kebutuhan bisnis klien.',
+          'Mengembangkan tema dan fungsionalitas kustom yang responsif, ramah SEO, dan mudah dikelola oleh tim operasional klien.',
+          'Menangani integrasi basis data, debugging, pemeliharaan rutin, serta migrasi situs ke lingkungan produksi.'
+        ]
+      },
+      en: {
+        'nav.services': 'Services',
+        'nav.works': 'Works',
+        'nav.experience': 'Experience',
+        'nav.skills': 'Skills',
+        'nav.contact': 'Contact',
+        'hero.location': 'Malang, East Java, Indonesia — Remote Worldwide',
+        'hero.role': 'Senior Web Developer, Technical SEO, Web Security & Optimization',
+        'hero.summary': 'Over 10 years of experience building, optimizing, and maintaining websites and e-commerce platforms. Specialized in WordPress, Shopify, Laravel, PHP, Node.js, and React, with a solid track record working remotely for agencies and clients in Australia.',
+        'hero.ctaEmail': 'Send Email',
+        'hero.ctaWorks': 'View 20 Client Sites',
+        'hero.metaTitle': 'Profile Summary',
+        'meta.expLabel': 'Experience',
+        'meta.expValue': '10+ Years',
+        'meta.focusLabel': 'Core Focus',
+        'meta.clientsLabel': 'Documented Sites',
+        'meta.clientsValue': '20 Australian Sites',
+        'meta.phoneLabel': 'Phone',
+        'services.kicker': 'Services',
+        'services.title': 'Services & Expertise',
+        'services.subtitle': 'Developing fast, secure, well-structured websites that are easy for your team to manage.',
+        'services.wp': 'Company profiles, blogs, WooCommerce stores, custom theme and plugin development, and Elementor implementation.',
+        'services.shopify': 'Shopify e-commerce store setup and custom Liquid theme modifications for reliable performance and usability.',
+        'services.laravel': 'Administration dashboards and custom business web applications built with PHP, Laravel, and structured databases.',
+        'services.maintTitle': 'Fixes & Maintenance',
+        'services.maint': 'Bug resolution, Core Web Vitals optimization, scheduled backups, Cloudflare configuration, and security hardening.',
+        'works.kicker': 'Client Portfolio',
+        'works.title': 'Client Websites',
+        'works.subtitle': 'Select any website to view the full screenshot, live link, and the 6 scope-of-work items.',
+        'card.viewDetails': 'View details',
+        'card.scopeBadge': '6 Scope Items',
+        'exp.kicker': 'Track Record',
+        'exp.title': 'Work Experience',
+        'edu.kicker': 'Education',
+        'edu.degree': 'Bachelor of Informatics Engineering (S.Kom.)',
+        'edu.faculty': 'Faculty of Computer Science (filkom.ub.ac.id) · Malang',
+        'langSec.kicker': 'Languages',
+        'langSec.idLevel': 'Native',
+        'langSec.idDesc': 'Native speaker',
+        'langSec.enLevel': 'Professional',
+        'langSec.enDesc': 'Written communication, technical documentation, and remote collaboration with international clients',
+        'skills.kicker': 'Skills',
+        'skills.title': 'Technical Skills & Featured Projects',
+        'skills.cat1': 'Languages & Frameworks',
+        'skills.cat2': 'CMS & E-Commerce',
+        'skills.cat3': 'Performance, SEO & Cloud',
+        'skills.cat4': 'Tools & Workflow',
+        'personal.title': 'Personal Projects & R&D',
+        'personal.p1': 'Custom WordPress plugin to schedule Elementor section visibility by day, date, and time, integrated with automatic LiteSpeed Cache purging.',
+        'personal.p2': 'Bilingual portfolio website (habibimroncn.github.io) and migration of static web projects to Rust/WebAssembly.',
+        'personal.p3': 'Interactive web application for monitoring staple food prices and real-time retail price comparisons.',
+        'contact.kicker': 'Contact',
+        'contact.title': 'Project Inquiries & Consultation',
+        'contact.desc': 'Please reach out via email or phone for web development, technical maintenance, speed optimization, security, or SEO inquiries.',
+        'modal.visit': 'Visit Live Site',
+        'modal.scopeTitle': 'Scope of Work Summary',
+        'exp.job1': [
+          'Developed, modified, and maintained commercial and e-commerce client websites (including paytons.com.au, classiccarsandcoffee.com.au, pjdguitars.com.au, trevorscarpets.com.au, and avoca.com.au).',
+          'Conducted audits and optimization for Google PageSpeed Insights / Core Web Vitals (LCP, INP, CLS) and cross-device accessibility standards.',
+          'Managed Cloudflare configurations (DNS, proxy, caching, security, Email Address Obfuscation) and server tuning with LiteSpeed Cache.',
+          'Implemented WooCommerce product filtering using YITH Ajax Product Filter and built dynamic interface components with Elementor.',
+          'Coordinated directly with management, designers, and international clients on technical updates, site privacy, analytics tracking, and monthly SEO reporting.'
+        ],
+        'exp.job2': [
+          'Designed and developed websites and web applications using PHP, WordPress, and Laravel tailored to client business requirements.',
+          'Built responsive, SEO-friendly custom themes and features that were straightforward for client teams to manage.',
+          'Handled database integration, debugging, routine maintenance, and production deployments.'
+        ]
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // STATE MANAGEMENT
+    // -------------------------------------------------------------------------
+    let currentLang = 'id';
+    let currentCategory = 'All';
+
+    function getInitialLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      if (urlLang === 'en' || urlLang === 'id') return urlLang;
+      return 'id';
+    }
+
+    function getCategoryLabel(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (!cat) return catId;
+      return currentLang === 'en' ? cat.labelEn : cat.labelId;
+    }
+
+    function getScreenshotUrl(url) {
+      return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=800&h=600`;
+    }
+
+    // -------------------------------------------------------------------------
+    // THEME TOGGLE
+    // -------------------------------------------------------------------------
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('habib-theme', isDark ? 'dark' : 'light');
+    }
+
+    // -------------------------------------------------------------------------
+    // MOBILE MENU
+    // -------------------------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.add('hidden');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // LANGUAGE SWITCHING
+    // -------------------------------------------------------------------------
+    function setLanguage(lang) {
+      if (lang !== 'id' && lang !== 'en') return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update URL query without reloading (skip on blob: URLs / sandboxed iframes)
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', lang);
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (e) {
+        // Ignore SecurityError in sandboxed/blob preview environments
+      }
+
+      // Update toggle buttons active styles
+      const idBtn = document.getElementById('lang-id-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      const activeClasses = 'bg-editorial-lightInk text-white dark:bg-editorial-darkInk dark:text-editorial-darkBg'.split(' ');
+      const inactiveClasses = 'text-editorial-lightMuted dark:text-editorial-darkMuted'.split(' ');
+
+      if (lang === 'id') {
+        idBtn.classList.add(...activeClasses);
+        idBtn.classList.remove(...inactiveClasses);
+        enBtn.classList.remove(...activeClasses);
+        enBtn.classList.add(...inactiveClasses);
+      } else {
+        enBtn.classList.add(...activeClasses);
+        enBtn.classList.remove(...inactiveClasses);
+        idBtn.classList.remove(...activeClasses);
+        idBtn.classList.add(...inactiveClasses);
+      }
+
+      // Translate static text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (TRANSLATIONS[lang][key]) {
+          el.textContent = TRANSLATIONS[lang][key];
+        }
+      });
+
+      // Translate experience bullet lists
+      const job1List = document.getElementById('exp-job1-list');
+      job1List.innerHTML = TRANSLATIONS[lang]['exp.job1'].map(item => `<li>${item}</li>`).join('');
+
+      const job2List = document.getElementById('exp-job2-list');
+      job2List.innerHTML = TRANSLATIONS[lang]['exp.job2'].map(item => `<li>${item}</li>`).join('');
+
+      // Re-render filter pills and projects grid
+      renderFilters();
+      renderProjects();
+    }
+
+    // -------------------------------------------------------------------------
+    // RENDER FILTER PILLS
+    // -------------------------------------------------------------------------
+    function renderFilters() {
+      const container = document.getElementById('filter-container');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = currentCategory === cat.id;
+        const label = currentLang === 'en' ? cat.labelEn : cat.labelId;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}')"
+            class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface text-editorial-lightMuted dark:text-editorial-darkMuted hover:border-editorial-lightInk dark:hover:border-editorial-darkInk transition-colors ${isActive ? 'active' : ''}"
+            role="tab"
+            aria-selected="${isActive}"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderFilters();
+      renderProjects();
+    }
+
+    // -------------------------------------------------------------------------
+    // FALLBACK MOCKUP HTML (If screenshot fails to load)
+    // -------------------------------------------------------------------------
+    function buildFallbackMarkup(domain, categoryLabel) {
+      return `
+        <div class="w-full h-full flex flex-col bg-editorial-lightBg dark:bg-editorial-darkBg p-4 select-none">
+          <div class="flex items-center gap-1.5 pb-2.5 mb-auto border-b border-editorial-lightBorder dark:border-editorial-darkBorder">
+            <span class="w-2 h-2 rounded-full bg-editorial-lightBorder dark:bg-editorial-darkBorder"></span>
+            <span class="w-2 h-2 rounded-full bg-editorial-lightBorder dark:bg-editorial-darkBorder"></span>
+            <span class="w-2 h-2 rounded-full bg-editorial-lightBorder dark:bg-editorial-darkBorder"></span>
+            <span class="ml-2 font-mono text-[10px] text-editorial-lightMuted dark:text-editorial-darkMuted truncate">${domain}</span>
+          </div>
+          <div class="my-auto text-center px-2">
+            <p class="font-display font-bold text-base text-editorial-lightInk dark:text-editorial-darkInk break-all">${domain}</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-editorial-accent dark:text-editorial-accentDark mt-1.5">${categoryLabel}</p>
+          </div>
+          <div class="mt-auto h-2 w-1/3 mx-auto rounded bg-editorial-lightBorder/60 dark:bg-editorial-darkBorder/60"></div>
+        </div>
+      `;
+    }
+
+    function handleImageError(imgEl, domain, categoryId) {
+      const parent = imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = buildFallbackMarkup(domain, getCategoryLabel(categoryId));
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // RENDER 20 CLIENT PROJECTS GRID
+    // -------------------------------------------------------------------------
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = currentCategory === 'All'
+        ? CLIENT_SITES
+        : CLIENT_SITES.filter(site => site.category === currentCategory);
+
+      grid.innerHTML = filtered.map((site, idx) => {
+        const originalIndex = CLIENT_SITES.findIndex(s => s.url === site.url);
+        const catLabel = getCategoryLabel(site.category);
+        const shotUrl = getScreenshotUrl(site.url);
+        return `
+          <article
+            onclick="openProjectModal(${originalIndex})"
+            class="group cursor-pointer flex flex-col border border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightSurface dark:bg-editorial-darkSurface rounded overflow-hidden hover:border-editorial-lightInk dark:hover:border-editorial-darkInk transition-colors"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(${originalIndex});}"
+          >
+            <!-- Browser Chrome Screenshot Preview -->
+            <div class="aspect-[4/3] w-full overflow-hidden border-b border-editorial-lightBorder dark:border-editorial-darkBorder bg-editorial-lightBg dark:bg-editorial-darkBg relative">
+              <img
+                src="${shotUrl}"
+                alt="Screenshot of ${site.domain}"
+                loading="lazy"
+                class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                onerror="handleImageError(this, '${site.domain}', '${site.category}')"
+              >
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-editorial-accent dark:text-editorial-accentDark truncate">${catLabel}</span>
+                <span class="font-mono text-[10px] text-editorial-lightMuted dark:text-editorial-darkMuted shrink-0">${TRANSLATIONS[currentLang]['card.scopeBadge']}</span>
+              </div>
+              <h3 class="font-display font-bold text-sm sm:text-base truncate mb-3">${site.domain}</h3>
+              <div class="mt-auto flex items-center justify-between text-xs font-medium text-editorial-lightMuted dark:text-editorial-darkMuted group-hover:text-editorial-lightInk dark:group-hover:text-editorial-darkInk transition-colors">
+                <span>${TRANSLATIONS[currentLang]['card.viewDetails']}</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // PROJECT DETAIL MODAL
+    // -------------------------------------------------------------------------
+    function openProjectModal(index) {
+      const site = CLIENT_SITES[index];
+      if (!site) return;
+
+      document.getElementById('modal-category').textContent = getCategoryLabel(site.category);
+      document.getElementById('modal-title').textContent = site.domain;
+      document.getElementById('modal-url-text').textContent = site.url;
+      document.getElementById('modal-live-link').href = site.url;
+
+      const imgContainer = document.getElementById('modal-image-container');
+      imgContainer.innerHTML = `
+        <img
+          src="${getScreenshotUrl(site.url)}"
+          alt="Full screenshot preview of ${site.domain}"
+          class="w-full h-full object-cover object-top"
+          onerror="handleImageError(this, '${site.domain}', '${site.category}')"
+        >
+      `;
+
+      const scopeList = document.getElementById('modal-scope-list');
+      scopeList.innerHTML = SCOPE_OF_WORK[currentLang].map(item => `<li>${item}</li>`).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'project-modal') {
+        closeProjectModal();
+      }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // -------------------------------------------------------------------------
+    // INITIALIZATION
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      const initialLang = getInitialLanguage();
+      setLanguage(initialLang);
+    });
+  </script>
+</body>
+</html>
